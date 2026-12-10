@@ -1,0 +1,18 @@
+name: "🔧 Tarea técnica"
+description: Setup, refactor, configuración, CI/CD, documentación
+labels: ["tarea"]
+body:
+  - type: textarea
+    id: que
+    attributes:
+      label: ¿Qué hay que hacer?
+    validations:
+      required: true
+  - type: textarea
+    id: hecho
+    attributes:
+      label: ¿Cómo sabemos que está terminado?
+      value: |
+        - [ ]
+    validations:
+      required: true

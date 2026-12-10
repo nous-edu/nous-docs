@@ -1,0 +1,32 @@
+name: "✨ Funcionalidad / Historia de usuario"
+description: Algo nuevo que el sistema debe hacer
+labels: ["feature"]
+body:
+  - type: textarea
+    id: historia
+    attributes:
+      label: Historia de usuario
+      description: "Como <rol> quiero <acción> para <beneficio>"
+      placeholder: "Como estudiante quiero filtrar programas por ciudad para encontrar opciones cerca de mi casa"
+    validations:
+      required: true
+  - type: textarea
+    id: criterios
+    attributes:
+      label: Criterios de aceptación
+      description: Lista verificable. Si no se puede comprobar, no es un criterio.
+      value: |
+        - [ ]
+        - [ ]
+    validations:
+      required: true
+  - type: textarea
+    id: notas
+    attributes:
+      label: Notas técnicas / diseño
+      description: Endpoints, pantallas de Figma, dependencias con otros repos
+  - type: dropdown
+    id: prioridad
+    attributes:
+      label: Prioridad
+      options: ["alta", "media", "baja"]
