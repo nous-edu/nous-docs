@@ -1,4 +1,4 @@
-# 🧭 Rumbo · Documentación del proyecto
+# Rumbo · Documentación del proyecto
 
 **Rumbo** es una plataforma de orientación vocacional para estudiantes que están terminando
 grado 11. El estudiante busca una carrera (por ejemplo, *Ingeniería de Sistemas*) y ve qué
@@ -22,6 +22,7 @@ tienen su propio portal para publicar y mantener esa información.
 | 08 | [Despliegue](08-despliegue.md) | Dónde y cómo se publica |
 | 09 | [Roadmap](09-roadmap.md) | Sprints y entregables |
 | 10 | [Cómo proponer cambios](10-como-proponer-cambios.md) | Nuevas ideas, ADRs y cambios de alcance |
+| 11 | [Diseño de interfaz](11-diseno-ui.md) | Pantallas, componentes y estilo visual (basado en los mockups) |
 | — | [Decisiones de arquitectura (ADR)](adr/) | Registro de decisiones importantes y su porqué |
 
 ## Repositorios de la organización

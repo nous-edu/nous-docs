@@ -28,7 +28,7 @@ Una plataforma web con tres tipos de usuario:
 
 ## Alcance del MVP
 
-### Entra ✅
+### Entra
 
 **Estudiante**
 - Registro e inicio de sesión (también se puede buscar sin cuenta).
@@ -49,7 +49,7 @@ Una plataforma web con tres tipos de usuario:
 - Aprobar o rechazar universidades.
 - Administrar el catálogo de carreras.
 
-### No entra (por ahora) ❌
+### No entra (por ahora)
 
 Pagos, chat en tiempo real, app móvil nativa, inscripción/matrícula real, becas,
 reseñas de estudiantes, integración con el SNIES. Cualquiera de estas puede proponerse

@@ -7,7 +7,7 @@ con responsabilidades claras. Se comunican por **REST/JSON** y comparten un mism
 
 ```mermaid
 flowchart LR
-    U[👩‍🎓 Estudiante / 🏛️ Universidad / 🛠️ Admin] --> WEB
+    U[Estudiante / Universidad / Admin] --> WEB
 
     subgraph Frontend
       WEB[rumbo-web<br/>Next.js · Node]
@@ -84,6 +84,7 @@ erDiagram
       string city
       string website
       string logoUrl
+      string coverImageUrl
       string description
       bool highQualityAccreditation
       string status "Pending | Approved | Rejected"
@@ -111,6 +112,7 @@ erDiagram
       decimal costPerSemester
       string sniesCode
       string admissionRequirements
+      string curriculumUrl "pensum (enlace o PDF)"
       bool isPublished
     }
     FAVORITE {
