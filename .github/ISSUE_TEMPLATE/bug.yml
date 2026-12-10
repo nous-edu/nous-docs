@@ -1,4 +1,4 @@
-name: "🐛 Bug"
+name: "Bug"
 description: Algo no funciona como debería
 labels: ["bug"]
 body:
