@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: "Tengo una idea nueva"
-    url: https://github.com/rumbo-edu/nous-docs/discussions/categories/ideas
+    url: https://github.com/nous-edu/nous-docs/discussions/categories/ideas
     about: Las ideas se discuten primero en Discussions. Si el equipo la aprueba, se convierte en issue.
   - name: "Documentación del proyecto"
-    url: https://github.com/rumbo-edu/nous-docs
+    url: https://github.com/nous-edu/nous-docs
     about: Visión, arquitectura, roles, flujo de trabajo y despliegue.

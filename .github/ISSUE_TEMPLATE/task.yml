@@ -1,7 +1,7 @@
 name: "Tarea técnica"
 description: Setup, refactor, configuración, CI/CD, documentación
 labels: ["tarea"]
-projects: ["rumbo-edu/1"]
+projects: ["nous-edu/1"]
 body:
   - type: textarea
     id: que

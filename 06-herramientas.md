@@ -4,7 +4,7 @@
 
 | Herramienta | Para qué la usamos | Dónde |
 |-------------|--------------------|-------|
-| **Organization + Teams** | Agrupar repos y dar permisos por equipo (`maintainers`, `dotnet`, `node`, `java`) | github.com/rumbo-edu |
+| **Organization + Teams** | Agrupar repos y dar permisos por equipo (`maintainers`, `dotnet`, `node`, `java`) | github.com/nous-edu |
 | **Projects** | Tablero Kanban tipo Trello con todos los issues de todos los repos, vistas por sprint y roadmap | Pestaña *Projects* de la org |
 | **Issues + plantillas** | Cada tarea, historia o bug | Cada repo |
 | **Milestones** | Un milestone por sprint | Cada repo |

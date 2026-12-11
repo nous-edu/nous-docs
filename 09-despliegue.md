@@ -59,7 +59,7 @@ en *Cost Management* (por ejemplo USD 20/mes) para que nadie se lleve sorpresas.
 
 ## 4. Crear la infraestructura (una sola vez)
 
-Responsable: LP (@leonardo-200224). Script: [`nous-infra/azure/provision.sh`](https://github.com/rumbo-edu/nous-infra/blob/develop/azure/provision.sh).
+Responsable: LP (@leonardo-200224). Script: [`nous-infra/azure/provision.sh`](https://github.com/nous-edu/nous-infra/blob/develop/azure/provision.sh).
 
 ```bash
 # Requisitos: Azure CLI (az) y GitHub CLI (gh) con sesión iniciada

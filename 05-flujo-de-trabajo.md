@@ -49,7 +49,7 @@ Para que el PR mueva la tarjeta, enlázalo al issue con `Closes #<n>` en la desc
 - Criterios de aceptación **verificables**.
 - Etiquetas: tipo (`feature`, `bug`, `tarea`, `docs`, `devops`, `spike`) + prioridad.
 - Milestone = sprint. Campo *Estimación* en puntos: 1 (trivial), 2, 3, 5, 8 (si es más de 8, divídelo).
-- Si depende de otro repo, enlázalo: *"Depende de rumbo-edu/nous-api-core#12"*.
+- Si depende de otro repo, enlázalo: *"Depende de nous-edu/nous-api-core#12"*.
 
 ## 3. Ramas (Git Flow simplificado)
 
