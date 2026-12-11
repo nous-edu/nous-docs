@@ -52,14 +52,14 @@ en *Cost Management* (por ejemplo USD 20/mes) para que nadie se lleve sorpresas.
 
 ## 3. Quién administra Azure
 
-- **Una sola suscripción** (Azure for Students de CS-1, o de quien el equipo decida). Esa persona es la única
+- **Una sola suscripción** (Azure for Students del líder del proyecto, @leonardo-200224). Esa persona es la única
   que entra al portal a crear o borrar recursos.
 - El resto del equipo **no necesita entrar a Azure**: despliega haciendo merge en GitHub. Los logs se ven en
   Application Insights (se pueden compartir accesos de lectura si el directorio de la cuenta lo permite).
 
 ## 4. Crear la infraestructura (una sola vez)
 
-Responsable: CS-1. Script: [`nous-infra/azure/provision.sh`](https://github.com/rumbo-edu/nous-infra/blob/develop/azure/provision.sh).
+Responsable: LP (@leonardo-200224). Script: [`nous-infra/azure/provision.sh`](https://github.com/rumbo-edu/nous-infra/blob/develop/azure/provision.sh).
 
 ```bash
 # Requisitos: Azure CLI (az) y GitHub CLI (gh) con sesión iniciada
@@ -124,7 +124,7 @@ Localmente van en `.env` (nunca en git).
 - **Un servidor**, dos bases (`nous_stg`, `nous_prod`). Cada base tiene los esquemas `core` (api-core) y `recommender` (Java).
 - Conexión siempre con **SSL** (`Ssl Mode=Require` / `sslmode=require`).
 - Firewall: permitido el acceso desde servicios de Azure. Para conectarte desde tu PC con DBeaver/pgAdmin,
-  CS-1 agrega tu IP: `az postgres flexible-server firewall-rule create ...` (y la quita al terminar).
+  LP agrega tu IP: `az postgres flexible-server firewall-rule create ...` (y la quita al terminar).
 - **Backups** automáticos de 7 días incluidos. Antes de un release con migraciones que borren o renombren columnas,
   revisarlas en el PR con cuidado.
 - Nunca se trabaja contra `nous_prod` desde local.

@@ -114,7 +114,8 @@ nous-api-core/
 `WebApi → Application, Persistence, External` (solo para registrar dependencias en `Program.cs`).
 
 **Cómo se reparten los 3 de C#:** por **módulo vertical**, no por capa. Cada uno trabaja su módulo
-en todas las capas: CS-1 `Auth/Users`, CS-2 `Catalog`, CS-3 `Universities/Engagement`. Así no se pisan.
+en todas las capas: CS-1 `Auth/Users`, CS-2 `Catalog`, CS-3 `Universities/Engagement`. Así no se pisan
+(detalle de carpetas y reglas en [04-equipo-y-responsabilidades.md](04-equipo-y-responsabilidades.md)).
 
 ### nous-recommender (Java Spring Boot)
 
