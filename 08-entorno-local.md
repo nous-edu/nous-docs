@@ -11,7 +11,7 @@
 ```bash
 mkdir nous && cd nous
 for r in nous-docs nous-infra nous-api-core nous-web nous-notifications nous-recommender; do
-  gh repo clone rumbo-edu/$r
+  gh repo clone nous-edu/$r
 done
 ```
 

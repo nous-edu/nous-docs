@@ -1,7 +1,7 @@
 name: "Funcionalidad / Historia de usuario"
 description: Algo nuevo que el sistema debe hacer
 labels: ["feature"]
-projects: ["rumbo-edu/1"]
+projects: ["nous-edu/1"]
 body:
   - type: textarea
     id: historia
