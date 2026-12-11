@@ -23,15 +23,23 @@ Pestaña **Projects** de la organización → *Nous · Tablero del proyecto*. Co
 | **En revisión** | Hay un PR abierto | Automático al abrir el PR enlazado, o el responsable |
 | **Hecho** | Mergeado en `develop` y cumple la Definición de Hecho | Automático al cerrar el issue |
 
-**Vistas recomendadas** (crearlas en el proyecto con *New view*):
-- **Tablero**: layout *Board* agrupado por Status.
-- **Por sprint**: layout *Table*, agrupar por *Milestone*.
-- **Mis tareas**: layout *Table*, filtro `assignee:@me`.
-- **Por repo**: layout *Board*, agrupar por *Repository*.
-- **Roadmap**: layout *Roadmap* por Milestone.
+**Vistas del tablero** (pestañas arriba del proyecto):
+- **Tablero**: Kanban por Status con los issues abiertos. Es la vista del día a día.
+- **Mis tareas**: solo lo asignado a ti (`assignee:@me`). Ábrela al empezar el día.
+- **Por sprint**: tabla agrupada por *Milestone*. Se usa en la planeación.
+- **Por repo**: tabla agrupada por *Repository*, para ver la carga de cada servicio.
+- **Bloqueados y prioridad alta**: lo que hay que destrabar primero. Se revisa en la daily.
+- **Roadmap**: línea de tiempo por *Milestone* (sprints).
 
-**Automatizaciones** (proyecto → `...` → *Workflows*): activar *Item closed → Hecho*,
-*Pull request merged → Hecho* y *Auto-add to project* (filtro `is:issue,pr`) para cada repo.
+**Automatizaciones** (proyecto → `...` → *Workflows*, activadas):
+- *Item added to project* → **Backlog**
+- *Pull request linked to issue* → **En revisión**
+- *Pull request merged* → **Hecho**
+- *Item closed* → **Hecho**
+- *Auto-close issue* → al mover a **Hecho** se cierra el issue
+- *Auto-add sub-issues to project*
+
+Para que el PR mueva la tarjeta, enlázalo al issue con `Closes #<n>` en la descripción.
 
 > Si el script no pudo renombrar las columnas: proyecto → *Settings* → campo *Status* →
 > editar opciones: `Backlog`, `Por hacer`, `En progreso`, `En revisión`, `Hecho`.
