@@ -1,4 +1,4 @@
-# 11 · Diseño de interfaz
+# 12 · Diseño de interfaz
 
 Referencia visual tomada de los primeros mockups del equipo. El diseño final vive en Figma
 (_pegar enlace_); este documento fija **qué pantallas hay, qué muestra cada una y qué datos necesita**,
@@ -89,4 +89,4 @@ Los mockups incluyen cosas que no estaban en el alcance original
 | Universidad destacada | Propuesta |
 | Estadísticas (visitas al perfil) | Propuesta |
 
-Las propuestas se votan en la planeación siguiendo [10-como-proponer-cambios.md](10-como-proponer-cambios.md).
+Las propuestas se votan en la planeación siguiendo [11-como-proponer-cambios.md](11-como-proponer-cambios.md).
