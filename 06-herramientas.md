@@ -1,4 +1,4 @@
-# 05 · Herramientas
+# 06 · Herramientas
 
 ## GitHub (centro de todo)
 
@@ -12,7 +12,7 @@
 | **Pull Requests + CODEOWNERS** | Revisión de código obligatoria; CODEOWNERS asigna al equipo dueño | Cada repo |
 | **Actions** | CI: compilar, lint y pruebas en cada PR | `.github/workflows/` |
 | **Dependabot** | PRs automáticos para actualizar dependencias | `.github/dependabot.yml` |
-| **Discussions** | Ideas nuevas, preguntas, anuncios | rumbo-docs → *Discussions* |
+| **Discussions** | Ideas nuevas, preguntas, anuncios | nous-docs → *Discussions* |
 | **Releases** | Versión al final de cada sprint | Cada repo |
 | **Codespaces** (opcional) | Entorno de desarrollo en la nube si un PC no da | Botón *Code → Codespaces* |
 
@@ -34,7 +34,7 @@
 | **Google Meet / Discord voz** | Planeación, daily, demo y retro |
 | **Figma** | Wireframes y diseño de UI. Enlace: _pegar aquí_ |
 | **Mermaid** | Diagramas dentro del Markdown (GitHub los dibuja solo) |
-| **draw.io / Excalidraw** | Diagramas más libres, exportados como `.svg` a `rumbo-docs/diagramas/` |
+| **draw.io / Excalidraw** | Diagramas más libres, exportados como `.svg` a `nous-docs/diagramas/` |
 
 ## Desarrollo
 
@@ -47,15 +47,19 @@
 | **DBeaver / pgAdmin / DataGrip** | Ver la base de datos |
 | **GitHub Copilot** | Gratis con el Student Pack |
 
-## Nube (despliegue)
+## Nube: Azure
 
-| Servicio | Uso | Costo |
-|----------|-----|-------|
-| **Render** | APIs (.NET, Java, Node) y frontend como servicios Docker | Free (duermen tras 15 min sin uso) |
-| **Neon** | PostgreSQL administrado con ramas (staging/production) | Free |
-| **Cloudinary** | Logos e imágenes de universidades | Free |
-| **Resend** o **Brevo** | Envío de correos | Free |
-| **Namecheap / .me** | Dominio gratis 1 año con el Student Pack | Free |
-| Alternativa: **Azure for Students** | USD 100 de crédito; App Service encaja muy bien con .NET | Créditos |
+| Servicio de Azure | Uso |
+|-------------------|-----|
+| **Azure for Students** | Suscripción con USD 100 de crédito sin tarjeta (https://azure.microsoft.com/free/students) |
+| **App Service (Linux)** | Corre los 4 servicios: plan F1 gratis para staging, B1 para producción |
+| **Azure Database for PostgreSQL – Flexible Server** | Base de datos (bases `nous_stg` y `nous_prod`) |
+| **Blob Storage** | Logos y portadas de universidades |
+| **Application Insights** | Logs, errores y rendimiento de los servicios |
+| **Cost Management** | Alerta de presupuesto para no gastar el crédito |
+| **Azure CLI (`az`)** | Crear la infraestructura con `nous-infra/azure/provision.sh` |
+| **Azurite** | Emulador local de Blob Storage (ya viene en el `docker-compose.yml`) |
 
-Detalle en [08-despliegue.md](08-despliegue.md).
+Fuera de Azure: **Resend** para correos (plan gratis, configuración en minutos).
+
+Detalle en [09-despliegue.md](09-despliegue.md).

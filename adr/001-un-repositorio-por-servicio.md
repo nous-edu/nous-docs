@@ -12,9 +12,9 @@ una contribución clara y visible para su portafolio, y que cada stack tenga su 
 2. **Un repo por servicio en una organización** — CI simple por stack, permisos por equipo, CODEOWNERS claro; requiere coordinar contratos entre repos.
 
 ## Decisión
-Organización de GitHub con un repo por servicio, más `rumbo-docs` (documentación) y `rumbo-infra`
+Organización de GitHub con un repo por servicio, más `nous-docs` (documentación) y `nous-infra`
 (entorno local y despliegue). Un único tablero de GitHub Projects agrupa los issues de todos los repos.
 
 ## Consecuencias
 - Los contratos entre servicios se documentan en OpenAPI y en `02-arquitectura.md`.
-- Para probar todo junto se usa Docker Compose desde `rumbo-infra`, con los repos clonados lado a lado.
+- Para probar todo junto se usa Docker Compose desde `nous-infra`, con los repos clonados lado a lado.
