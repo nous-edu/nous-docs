@@ -21,7 +21,7 @@ Azure for Students y queremos experiencia real con servicios administrados para 
 - Infraestructura creada con un script de Azure CLI versionado (`nous-infra/azure/provision.sh`).
 
 ## Consecuencias
-- Un solo integrante (CS-1) administra la suscripción; el resto despliega solo con merges.
+- Un solo integrante (el líder del proyecto, LP) administra la suscripción; el resto despliega solo con merges.
 - Hay que vigilar el crédito: alerta de presupuesto en Cost Management.
 - El plan F1 se duerme y tiene 60 min de CPU al día: suficiente para staging, no para producción.
 - Gracias a la arquitectura hexagonal ([ADR-005](005-arquitectura-hexagonal.md)), cambiar de proveedor
