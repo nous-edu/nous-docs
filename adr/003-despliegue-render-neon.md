@@ -1,6 +1,6 @@
 # ADR-003: Despliegue en Render + Neon
 
-- **Estado**: Aceptado
+- **Estado**: Reemplazado por [ADR-004](004-despliegue-en-azure.md)
 - **Fecha**: 2026-12-10
 
 ## Contexto

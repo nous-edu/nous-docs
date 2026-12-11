@@ -53,7 +53,7 @@ Una plataforma web con tres tipos de usuario:
 
 Pagos, chat en tiempo real, app móvil nativa, inscripción/matrícula real, becas,
 reseñas de estudiantes, integración con el SNIES. Cualquiera de estas puede proponerse
-como fase 2 siguiendo [10-como-proponer-cambios.md](10-como-proponer-cambios.md).
+como fase 2 siguiendo [11-como-proponer-cambios.md](11-como-proponer-cambios.md).
 
 ## Historias de usuario principales
 

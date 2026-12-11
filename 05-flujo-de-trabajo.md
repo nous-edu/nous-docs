@@ -1,4 +1,4 @@
-# 04 · Flujo de trabajo
+# 05 · Flujo de trabajo
 
 ## 1. Metodología
 
@@ -13,7 +13,7 @@ Scrum ligero con **sprints de 1 semana** (ajustable en grupo) y un tablero Kanba
 
 ## 2. El tablero (GitHub Projects)
 
-Pestaña **Projects** de la organización → *Rumbo · Tablero del proyecto*. Contiene los issues de **todos** los repos.
+Pestaña **Projects** de la organización → *Nous · Tablero del proyecto*. Contiene los issues de **todos** los repos.
 
 | Columna | Significa | Quién mueve la tarjeta |
 |---------|-----------|------------------------|
@@ -41,7 +41,7 @@ Pestaña **Projects** de la organización → *Rumbo · Tablero del proyecto*. C
 - Criterios de aceptación **verificables**.
 - Etiquetas: tipo (`feature`, `bug`, `tarea`, `docs`, `devops`, `spike`) + prioridad.
 - Milestone = sprint. Campo *Estimación* en puntos: 1 (trivial), 2, 3, 5, 8 (si es más de 8, divídelo).
-- Si depende de otro repo, enlázalo: *"Depende de rumbo-edu/rumbo-api-core#12"*.
+- Si depende de otro repo, enlázalo: *"Depende de rumbo-edu/nous-api-core#12"*.
 
 ## 3. Ramas (Git Flow simplificado)
 
@@ -116,4 +116,4 @@ Al final de cada sprint, el maintainer abre un PR `develop → main` llamado `re
 - PR revisado y aprobado, CI en verde, mergeado en `develop`.
 - Pruebas para la lógica de negocio.
 - Desplegado en staging y probado.
-- Documentación actualizada (Swagger/README/rumbo-docs) si aplica.
+- Documentación actualizada (Swagger/README/nous-docs) si aplica.

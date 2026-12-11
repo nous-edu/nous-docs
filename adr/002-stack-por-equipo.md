@@ -8,11 +8,11 @@ Hay que repartir el sistema entre 3 desarrolladores C#, 2 Node y 1 Java, de form
 tenga un dueño y que la carga sea razonable.
 
 ## Decisión
-- **C# (3)** → `rumbo-api-core`: el núcleo del negocio y la mayor parte de la lógica (auth, universidades,
+- **C# (3)** → `nous-api-core`: el núcleo del negocio y la mayor parte de la lógica (auth, universidades,
   carreras, programas, búsqueda). Es el servicio más grande, por eso tiene más personas.
-- **Node (2)** → `rumbo-web` (Next.js) y `rumbo-notifications` (Express). JavaScript/TypeScript es el
+- **Node (2)** → `nous-web` (Next.js) y `nous-notifications` (Express). JavaScript/TypeScript es el
   lenguaje natural del frontend; el servicio de notificaciones da experiencia backend a un integrante Node.
-- **Java (1)** → `rumbo-recommender`: un dominio acotado e independiente (test vocacional), adecuado
+- **Java (1)** → `nous-recommender`: un dominio acotado e independiente (test vocacional), adecuado
   para una sola persona y con valor propio para su portafolio.
 - **PostgreSQL** para todos (un esquema por servicio), JWT HS256 compartido.
 
