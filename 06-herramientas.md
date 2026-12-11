@@ -1,4 +1,4 @@
-# 05 · Herramientas
+# 06 · Herramientas
 
 ## GitHub (centro de todo)
 
@@ -47,15 +47,19 @@
 | **DBeaver / pgAdmin / DataGrip** | Ver la base de datos |
 | **GitHub Copilot** | Gratis con el Student Pack |
 
-## Nube (despliegue)
+## Nube: Azure
 
-| Servicio | Uso | Costo |
-|----------|-----|-------|
-| **Render** | APIs (.NET, Java, Node) y frontend como servicios Docker | Free (duermen tras 15 min sin uso) |
-| **Neon** | PostgreSQL administrado con ramas (staging/production) | Free |
-| **Cloudinary** | Logos e imágenes de universidades | Free |
-| **Resend** o **Brevo** | Envío de correos | Free |
-| **Namecheap / .me** | Dominio gratis 1 año con el Student Pack | Free |
-| Alternativa: **Azure for Students** | USD 100 de crédito; App Service encaja muy bien con .NET | Créditos |
+| Servicio de Azure | Uso |
+|-------------------|-----|
+| **Azure for Students** | Suscripción con USD 100 de crédito sin tarjeta (https://azure.microsoft.com/free/students) |
+| **App Service (Linux)** | Corre los 4 servicios: plan F1 gratis para staging, B1 para producción |
+| **Azure Database for PostgreSQL – Flexible Server** | Base de datos (bases `rumbo_stg` y `rumbo_prod`) |
+| **Blob Storage** | Logos y portadas de universidades |
+| **Application Insights** | Logs, errores y rendimiento de los servicios |
+| **Cost Management** | Alerta de presupuesto para no gastar el crédito |
+| **Azure CLI (`az`)** | Crear la infraestructura con `rumbo-infra/azure/provision.sh` |
+| **Azurite** | Emulador local de Blob Storage (ya viene en el `docker-compose.yml`) |
 
-Detalle en [08-despliegue.md](08-despliegue.md).
+Fuera de Azure: **Resend** para correos (plan gratis, configuración en minutos).
+
+Detalle en [09-despliegue.md](09-despliegue.md).

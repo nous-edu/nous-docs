@@ -4,6 +4,8 @@
 
 Arquitectura de **servicios pequeños por equipo**: cada stack del equipo es dueño de un servicio
 con responsabilidades claras. Se comunican por **REST/JSON** y comparten un mismo **JWT** para la autenticación.
+Por dentro, cada backend sigue **arquitectura hexagonal** (ver [03-arquitectura-hexagonal.md](03-arquitectura-hexagonal.md)).
+Todo se publica en **Azure** (ver [09-despliegue.md](09-despliegue.md)).
 
 ```mermaid
 flowchart LR
@@ -25,20 +27,20 @@ flowchart LR
     REC -- consulta carreras --> CORE
     CORE -- enviar correo x-api-key --> NOT
 
-    CORE --> DB[(PostgreSQL<br/>esquema core)]
-    REC --> DB2[(PostgreSQL<br/>esquema recommender)]
-    NOT --> CLD[Cloudinary<br/>imágenes]
-    NOT --> MAIL[Resend / Brevo<br/>correos]
+    CORE --> DB[(Azure Database for PostgreSQL<br/>esquema core)]
+    REC --> DB2[(Azure Database for PostgreSQL<br/>esquema recommender)]
+    NOT --> BLOB[Azure Blob Storage<br/>imágenes]
+    NOT --> MAIL[Resend<br/>correos]
 ```
 
 ## Servicios
 
 | Servicio | Responsabilidad | Stack | Puerto local |
 |----------|-----------------|-------|--------------|
-| **rumbo-api-core** | Usuarios y autenticación (emite el JWT), universidades, carreras, programas, búsqueda, favoritos, solicitudes de información, moderación admin | .NET 10, ASP.NET Core Web API, EF Core, Npgsql, FluentValidation, Swagger | 5080 |
-| **rumbo-recommender** | Test vocacional (modelo RIASEC), cálculo del perfil, recomendación de carreras, historial | Java 21, Spring Boot 3, Spring Data JPA, Flyway, Spring Security (JWT) | 8081 |
-| **rumbo-notifications** | Subida de imágenes (Cloudinary), correos transaccionales y sus plantillas | Node.js 24, Express, TypeScript, Zod, Vitest | 3001 |
-| **rumbo-web** | Portal estudiante, portal universidad, panel admin | Next.js (App Router), TypeScript, Tailwind CSS | 3000 |
+| **rumbo-api-core** | Usuarios y autenticación (emite el JWT), universidades, carreras, programas, búsqueda, favoritos, solicitudes de información, moderación admin | .NET 10, ASP.NET Core Web API, EF Core + Npgsql, FluentValidation, Swagger · hexagonal | 5080 |
+| **rumbo-recommender** | Test vocacional (modelo RIASEC), cálculo del perfil, recomendación de carreras, historial | Java 21, Spring Boot 3, Spring Data JPA, Flyway, Spring Security (JWT) · hexagonal | 8081 |
+| **rumbo-notifications** | Subida de imágenes (Azure Blob Storage), correos transaccionales y sus plantillas | Node.js 24, Express, TypeScript, Zod, Vitest, SDK de Azure Storage · hexagonal | 3001 |
+| **rumbo-web** | Portal estudiante, portal universidad, panel admin | Next.js (App Router), TypeScript, Tailwind CSS · organizado por funcionalidades | 3000 |
 
 ### Reglas de arquitectura
 

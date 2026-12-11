@@ -1,4 +1,4 @@
-# 07 · Entorno local
+# 08 · Entorno local
 
 ## Requisitos
 
@@ -35,10 +35,13 @@ cp .env.example .env      # pide los valores reales en el canal privado del equi
 
 ## 3. Levantar
 
-**Opción A — solo la base de datos** (lo normal mientras desarrollas tu servicio con tu IDE):
+**Opción A — solo dependencias** (lo normal mientras desarrollas tu servicio con tu IDE):
 ```bash
-docker compose up -d postgres
+docker compose up -d postgres azurite    # PostgreSQL + emulador de Azure Blob Storage
 ```
+
+> En local **no** se usa Azure: PostgreSQL corre en Docker y Azurite imita Blob Storage.
+> Gracias a la arquitectura hexagonal, el código es el mismo; solo cambia la configuración.
 
 **Opción B — todo el sistema** (para probar integración):
 ```bash
@@ -52,12 +55,13 @@ docker compose --profile all up -d --build
 | recommender | http://localhost:8081/actuator/health |
 | notifications | http://localhost:3001/health |
 | PostgreSQL | `localhost:5432` · usuario/clave en `.env` |
+| Azurite (Blob) | `http://localhost:10000/devstoreaccount1` |
 
 ## 4. Correr tu servicio desde el IDE
 
 | Repo | Comando |
 |------|---------|
-| rumbo-api-core | `dotnet run --project src/Rumbo.Api` |
+| rumbo-api-core | `dotnet run --project src/Rumbo.Adapters.WebApi` |
 | rumbo-web | `npm install && npm run dev` |
 | rumbo-notifications | `npm install && npm run dev` |
 | rumbo-recommender | `./mvnw spring-boot:run` |

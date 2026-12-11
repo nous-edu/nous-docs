@@ -1,4 +1,4 @@
-# 03 · Equipo y responsabilidades
+# 04 · Equipo y responsabilidades
 
 > Reemplaza `Integrante N` y `@usuario` con los datos reales (issue de Sprint 0).
 
@@ -13,16 +13,28 @@
 | **ND-2** | Integrante 5 · @usuario | Node | rumbo-web + rumbo-notifications | `node` |
 | **JV-1** | Integrante 6 · @usuario | Java | rumbo-recommender | `java` |
 
+## Dónde trabaja cada uno
+
+| Código | Repo | Carpetas principales (ver [03-arquitectura-hexagonal.md](03-arquitectura-hexagonal.md)) |
+|--------|------|------|
+| CS-1 | rumbo-api-core, rumbo-infra | Módulo `Auth`/`Users` en todas las capas · `Rumbo.Adapters.External/Security` · `Program.cs` · `tests/Rumbo.ArchitectureTests` · `rumbo-infra/azure` |
+| CS-2 | rumbo-api-core | Módulo `Catalog` en todas las capas (`Domain/Catalog`, `Application/Catalog`, `Controllers/Careers*`, `Programs*`, repositorios de catálogo) |
+| CS-3 | rumbo-api-core | Módulos `Universities` y `Engagement` en todas las capas · `Rumbo.Adapters.External/Notifications` |
+| ND-1 | rumbo-web | `src/shared/ui`, `src/shared/api`, `src/features/{search,programs,universities,favorites,vocational-test}` |
+| ND-2 | rumbo-web, rumbo-notifications | `src/features/{auth,university-portal,admin}` en web · todo `rumbo-notifications` |
+| JV-1 | rumbo-recommender | Todo el servicio: `domain`, `application`, `adapter`, migraciones Flyway |
+
 ## Qué hace cada uno
 
 ### CS-1 · Tech Lead backend (C#)
-- Arquitectura de la solución .NET: capas, inyección de dependencias, manejo de errores, logging.
+- Arquitectura hexagonal de la solución .NET: proyectos, regla de dependencias, pruebas de arquitectura, manejo de errores, logging.
 - **Autenticación y usuarios**: registro, login, JWT, roles, autorización por políticas.
+- **Dueño de Azure**: crea la infraestructura con `rumbo-infra/azure/provision.sh`, controla costos y accesos.
 - CI/CD y despliegue de los servicios (con apoyo de cada dueño), entorno local en `rumbo-infra`.
 - Revisa los PRs de arquitectura y es *maintainer* de la organización.
 
 ### CS-2 · Catálogo y búsqueda (C#)
-- Entidades `Career` y `Program`, migraciones y datos de ejemplo (seed).
+- Entidades `Career` y `AcademicProgram`, migraciones y datos de ejemplo (seed).
 - Endpoints públicos de carreras y programas: búsqueda, filtros, paginación, ordenamiento.
 - Publica y mantiene el contrato OpenAPI que consumen el frontend y el servicio Java.
 
@@ -39,13 +51,13 @@
 - Co-responsable de los wireframes en Figma.
 
 ### ND-2 · Frontend universidad/admin + servicio de notificaciones (Node)
-- `rumbo-notifications`: subida de imágenes a Cloudinary, correos y plantillas.
+- `rumbo-notifications` (hexagonal): subida de imágenes a Azure Blob Storage, correos y plantillas.
 - En `rumbo-web`: login/registro, portal de universidad (dashboard, perfil, programas, solicitudes) y panel admin.
 - Co-responsable de los wireframes en Figma.
 
 ### JV-1 · Servicio de recomendación (Java)
 - Diseño del test vocacional (modelo RIASEC) y su ADR.
-- `rumbo-recommender`: banco de preguntas, cálculo de puntajes, recomendación de carreras
+- `rumbo-recommender` (hexagonal): banco de preguntas, cálculo de puntajes, recomendación de carreras
   consumiendo `rumbo-api-core`, historial de resultados.
 - Pruebas unitarias del algoritmo.
 

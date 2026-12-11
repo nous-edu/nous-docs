@@ -10,30 +10,37 @@ tienen su propio portal para publicar y mantener esa información.
 
 ## Índice
 
+**¿Eres nuevo? Empieza por [00-empieza-aqui.md](00-empieza-aqui.md).**
+
 | # | Documento | Para qué sirve |
 |---|-----------|----------------|
+| | **Entender el proyecto** | |
+| 00 | [Empieza aquí](00-empieza-aqui.md) | Resumen, mapa de "dónde se hace cada cosa", primer día, reglas y glosario |
 | 01 | [Visión y alcance](01-vision-y-alcance.md) | Qué construimos, para quién y qué entra en el MVP |
-| 02 | [Arquitectura](02-arquitectura.md) | Servicios, tecnologías, modelo de datos y contratos de API |
-| 03 | [Equipo y responsabilidades](03-equipo-y-responsabilidades.md) | Qué hace cada integrante |
-| 04 | [Flujo de trabajo](04-flujo-de-trabajo.md) | Tablero, ramas, commits, Pull Requests, ceremonias |
-| 05 | [Herramientas](05-herramientas.md) | Qué usamos y para qué |
-| 06 | [Convenciones de código](06-convenciones-de-codigo.md) | Reglas por lenguaje |
-| 07 | [Entorno local](07-entorno-local.md) | Cómo levantar todo en tu máquina |
-| 08 | [Despliegue](08-despliegue.md) | Dónde y cómo se publica |
-| 09 | [Roadmap](09-roadmap.md) | Sprints y entregables |
-| 10 | [Cómo proponer cambios](10-como-proponer-cambios.md) | Nuevas ideas, ADRs y cambios de alcance |
-| 11 | [Diseño de interfaz](11-diseno-ui.md) | Pantallas, componentes y estilo visual (basado en los mockups) |
-| — | [Decisiones de arquitectura (ADR)](adr/) | Registro de decisiones importantes y su porqué |
+| 02 | [Arquitectura del sistema](02-arquitectura.md) | Servicios, modelo de datos y contratos de API |
+| 03 | [Arquitectura hexagonal](03-arquitectura-hexagonal.md) | Cómo se organiza el código por dentro, carpeta por carpeta, con ejemplo |
+| 12 | [Diseño de interfaz](12-diseno-ui.md) | Pantallas, componentes y estilo visual |
+| | **Trabajar en equipo** | |
+| 04 | [Equipo y responsabilidades](04-equipo-y-responsabilidades.md) | Qué hace cada integrante y en qué carpetas |
+| 05 | [Flujo de trabajo](05-flujo-de-trabajo.md) | Tablero, ramas, commits, Pull Requests, ceremonias |
+| 06 | [Herramientas](06-herramientas.md) | Qué usamos y para qué |
+| 07 | [Convenciones, pruebas y seguridad](07-convenciones-de-codigo.md) | Reglas por lenguaje, qué probar, checklist de seguridad |
+| 10 | [Roadmap](10-roadmap.md) | Sprints y entregables |
+| 11 | [Cómo proponer cambios](11-como-proponer-cambios.md) | Ideas nuevas, ADRs y cambios de alcance |
+| | **Ejecutar y publicar** | |
+| 08 | [Entorno local](08-entorno-local.md) | Cómo levantar todo en tu máquina |
+| 09 | [Despliegue en Azure](09-despliegue.md) | Recursos, costos, CI/CD, variables y base de datos |
+| — | [Decisiones (ADR)](adr/) | Qué se decidió y por qué |
 
 ## Repositorios de la organización
 
 | Repo | Stack | Equipo dueño |
 |------|-------|--------------|
-| [rumbo-api-core](https://github.com/rumbo-edu/rumbo-api-core) | C# · ASP.NET Core 10 · EF Core · PostgreSQL | `dotnet` |
+| [rumbo-api-core](https://github.com/rumbo-edu/rumbo-api-core) | C# · ASP.NET Core 10 · EF Core · PostgreSQL · hexagonal | `dotnet` |
 | [rumbo-web](https://github.com/rumbo-edu/rumbo-web) | Next.js · TypeScript · Tailwind | `node` |
-| [rumbo-notifications](https://github.com/rumbo-edu/rumbo-notifications) | Node.js · Express · TypeScript | `node` |
-| [rumbo-recommender](https://github.com/rumbo-edu/rumbo-recommender) | Java 21 · Spring Boot | `java` |
-| [rumbo-infra](https://github.com/rumbo-edu/rumbo-infra) | Docker Compose · configuración de despliegue | `maintainers` |
+| [rumbo-notifications](https://github.com/rumbo-edu/rumbo-notifications) | Node.js · Express · TypeScript · hexagonal | `node` |
+| [rumbo-recommender](https://github.com/rumbo-edu/rumbo-recommender) | Java 21 · Spring Boot · hexagonal | `java` |
+| [rumbo-infra](https://github.com/rumbo-edu/rumbo-infra) | Docker Compose · scripts de Azure | `maintainers` |
 | [rumbo-docs](https://github.com/rumbo-edu/rumbo-docs) | Markdown · Mermaid | todos |
 
 **Tablero:** pestaña *Projects* de la organización → *Rumbo · Tablero del proyecto*.
