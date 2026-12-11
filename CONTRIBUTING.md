@@ -1,7 +1,7 @@
 # Cómo contribuir
 
 Resumen rápido. La guía completa está en
-[rumbo-docs/05-flujo-de-trabajo.md](https://github.com/rumbo-edu/rumbo-docs/blob/develop/05-flujo-de-trabajo.md).
+[nous-docs/05-flujo-de-trabajo.md](https://github.com/rumbo-edu/nous-docs/blob/develop/05-flujo-de-trabajo.md).
 
 1. Toma un issue del tablero (columna **Por hacer**), asígnatelo y muévelo a **En progreso**.
 2. Crea tu rama desde `develop`:

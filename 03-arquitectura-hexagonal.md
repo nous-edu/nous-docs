@@ -1,6 +1,6 @@
 # 03 · Arquitectura hexagonal (puertos y adaptadores)
 
-Los tres backends (**rumbo-api-core**, **rumbo-recommender**, **rumbo-notifications**) siguen la
+Los tres backends (**nous-api-core**, **nous-recommender**, **nous-notifications**) siguen la
 misma arquitectura. Si entiendes uno, entiendes los tres. Decisión registrada en
 [adr/005-arquitectura-hexagonal.md](adr/005-arquitectura-hexagonal.md).
 
@@ -66,19 +66,19 @@ Esta regla se verifica con pruebas automáticas de arquitectura (NetArchTest en 
 
 ## 4. Estructura por servicio
 
-### rumbo-api-core (C# .NET)
+### nous-api-core (C# .NET)
 
 ```
-rumbo-api-core/
+nous-api-core/
 ├── src/
-│   ├── Rumbo.Domain/                      ← DOMINIO (sin paquetes NuGet externos)
+│   ├── Nous.Domain/                      ← DOMINIO (sin paquetes NuGet externos)
 │   │   ├── Universities/   University.cs, UniversityStatus.cs
 │   │   ├── Catalog/        Career.cs, AcademicProgram.cs, Money.cs
 │   │   ├── Users/          User.cs, Role.cs
 │   │   ├── Engagement/     Favorite.cs, InfoRequest.cs
 │   │   └── Common/         DomainException.cs, Entity.cs
 │   │
-│   ├── Rumbo.Application/                 ← CASOS DE USO + PUERTOS
+│   ├── Nous.Application/                 ← CASOS DE USO + PUERTOS
 │   │   ├── Catalog/
 │   │   │   ├── SearchPrograms/   SearchProgramsUseCase.cs, SearchProgramsQuery.cs, ProgramSummaryDto.cs
 │   │   │   └── PublishProgram/   PublishProgramUseCase.cs, PublishProgramCommand.cs, Validator.cs
@@ -88,26 +88,26 @@ rumbo-api-core/
 │   │       └── Out/      IProgramRepository.cs, IUniversityRepository.cs, IUserRepository.cs,
 │   │                     IPasswordHasher.cs, ITokenIssuer.cs, INotificationSender.cs, IClock.cs
 │   │
-│   ├── Rumbo.Adapters.WebApi/             ← ADAPTADOR DE ENTRADA + raíz de composición
+│   ├── Nous.Adapters.WebApi/             ← ADAPTADOR DE ENTRADA + raíz de composición
 │   │   ├── Controllers/  ProgramsController.cs, AuthController.cs, MeUniversityController.cs ...
 │   │   ├── Middlewares/  ErrorHandlingMiddleware.cs
 │   │   └── Program.cs    (registra casos de uso y adaptadores en el contenedor de DI)
 │   │
-│   ├── Rumbo.Adapters.Persistence/        ← ADAPTADOR DE SALIDA: PostgreSQL con EF Core
-│   │   ├── RumboDbContext.cs
+│   ├── Nous.Adapters.Persistence/        ← ADAPTADOR DE SALIDA: PostgreSQL con EF Core
+│   │   ├── NousDbContext.cs
 │   │   ├── Configurations/  (mapeo de entidades, esquema "core")
 │   │   ├── Repositories/    EfProgramRepository.cs ...
 │   │   └── Migrations/
 │   │
-│   └── Rumbo.Adapters.External/           ← ADAPTADORES DE SALIDA: JWT, BCrypt, cliente de notifications
+│   └── Nous.Adapters.External/           ← ADAPTADORES DE SALIDA: JWT, BCrypt, cliente de notifications
 │       ├── Security/        JwtTokenIssuer.cs, BCryptPasswordHasher.cs
 │       └── Notifications/   HttpNotificationSender.cs
 │
 └── tests/
-    ├── Rumbo.Domain.Tests/          reglas del dominio
-    ├── Rumbo.Application.Tests/     casos de uso con puertos falsos (en memoria)
-    ├── Rumbo.Adapters.Tests/        repositorios contra PostgreSQL real (Testcontainers) y endpoints
-    └── Rumbo.ArchitectureTests/     verifica la regla de dependencias (NetArchTest)
+    ├── Nous.Domain.Tests/          reglas del dominio
+    ├── Nous.Application.Tests/     casos de uso con puertos falsos (en memoria)
+    ├── Nous.Adapters.Tests/        repositorios contra PostgreSQL real (Testcontainers) y endpoints
+    └── Nous.ArchitectureTests/     verifica la regla de dependencias (NetArchTest)
 ```
 
 **Referencias entre proyectos:** `Application → Domain`; `Persistence → Application`; `External → Application`;
@@ -116,10 +116,10 @@ rumbo-api-core/
 **Cómo se reparten los 3 de C#:** por **módulo vertical**, no por capa. Cada uno trabaja su módulo
 en todas las capas: CS-1 `Auth/Users`, CS-2 `Catalog`, CS-3 `Universities/Engagement`. Así no se pisan.
 
-### rumbo-recommender (Java Spring Boot)
+### nous-recommender (Java Spring Boot)
 
 ```
-src/main/java/com/rumbo/recommender/
+src/main/java/com/nous/recommender/
 ├── domain/                          ← DOMINIO (Java puro, sin anotaciones de Spring ni JPA)
 │   ├── model/      Question.java, AnswerOption.java, RiasecArea.java, RiasecProfile.java, TestAttempt.java
 │   └── service/    ScoringPolicy.java          (calcula el perfil a partir de las respuestas)
@@ -130,14 +130,14 @@ src/main/java/com/rumbo/recommender/
 ├── adapter/
 │   ├── in/web/            TestController.java, dto/
 │   ├── out/persistence/   entity/ (JPA), SpringData repos, JpaAttemptRepositoryAdapter.java
-│   └── out/coreapi/       CoreApiCareerCatalogAdapter.java   (RestClient → rumbo-api-core)
+│   └── out/coreapi/       CoreApiCareerCatalogAdapter.java   (RestClient → nous-api-core)
 └── config/                BeanConfig.java (raíz de composición), SecurityConfig.java (JWT)
 
 src/test/java/...          domain (JUnit), application (Mockito/fakes), adapter (Testcontainers), ArchitectureTest (ArchUnit)
 src/main/resources/db/migration/   V1__init.sql, V2__seed_questions.sql (Flyway, esquema "recommender")
 ```
 
-### rumbo-notifications (Node.js + TypeScript)
+### nous-notifications (Node.js + TypeScript)
 
 ```
 src/
@@ -156,7 +156,7 @@ src/
 tests/                   unit (casos de uso con fakes), integration (rutas con supertest)
 ```
 
-### rumbo-web (Next.js)
+### nous-web (Next.js)
 
 El frontend **no** usa hexagonal completa (no tiene lógica de negocio propia), pero sí la misma idea
 de aislar lo externo: las llamadas HTTP viven en un solo lugar y los componentes no hacen `fetch` directo.
@@ -174,12 +174,12 @@ src/
 └── types/                    tipos de los contratos (generados del OpenAPI si es posible)
 ```
 
-## 5. Ejemplo completo: "buscar programas" en rumbo-api-core
+## 5. Ejemplo completo: "buscar programas" en nous-api-core
 
 Sigue el camino de una petición `GET /api/programs?careerId=...&city=Medellín`:
 
 ```csharp
-// 1. Dominio — Rumbo.Domain/Catalog/AcademicProgram.cs  (no se llama "Program" para no chocar con Program.cs)
+// 1. Dominio — Nous.Domain/Catalog/AcademicProgram.cs  (no se llama "Program" para no chocar con Program.cs)
 public class AcademicProgram : Entity
 {
     public string Title { get; private set; }
@@ -195,13 +195,13 @@ public class AcademicProgram : Entity
     }
 }
 
-// 2. Puerto de salida — Rumbo.Application/Ports/Out/IProgramRepository.cs
+// 2. Puerto de salida — Nous.Application/Ports/Out/IProgramRepository.cs
 public interface IProgramRepository
 {
     Task<PagedResult<AcademicProgram>> SearchAsync(ProgramFilter filter, CancellationToken ct);
 }
 
-// 3. Caso de uso — Rumbo.Application/Catalog/SearchPrograms/SearchProgramsUseCase.cs
+// 3. Caso de uso — Nous.Application/Catalog/SearchPrograms/SearchProgramsUseCase.cs
 public class SearchProgramsUseCase(IProgramRepository programs)
 {
     public async Task<PagedResult<ProgramSummaryDto>> ExecuteAsync(SearchProgramsQuery q, CancellationToken ct)
@@ -211,8 +211,8 @@ public class SearchProgramsUseCase(IProgramRepository programs)
     }
 }
 
-// 4. Adaptador de salida — Rumbo.Adapters.Persistence/Repositories/EfProgramRepository.cs
-public class EfProgramRepository(RumboDbContext db) : IProgramRepository
+// 4. Adaptador de salida — Nous.Adapters.Persistence/Repositories/EfProgramRepository.cs
+public class EfProgramRepository(NousDbContext db) : IProgramRepository
 {
     public Task<PagedResult<AcademicProgram>> SearchAsync(ProgramFilter f, CancellationToken ct) =>
         db.Programs.Where(p => p.IsPublished)
@@ -220,7 +220,7 @@ public class EfProgramRepository(RumboDbContext db) : IProgramRepository
                    .ToPagedAsync(f.Page, f.PageSize, ct);
 }
 
-// 5. Adaptador de entrada — Rumbo.Adapters.WebApi/Controllers/ProgramsController.cs
+// 5. Adaptador de entrada — Nous.Adapters.WebApi/Controllers/ProgramsController.cs
 [ApiController, Route("api/programs")]
 public class ProgramsController(SearchProgramsUseCase search) : ControllerBase
 {
@@ -229,12 +229,12 @@ public class ProgramsController(SearchProgramsUseCase search) : ControllerBase
         => search.ExecuteAsync(q, ct);
 }
 
-// 6. Raíz de composición — Rumbo.Adapters.WebApi/Program.cs
+// 6. Raíz de composición — Nous.Adapters.WebApi/Program.cs
 builder.Services.AddScoped<SearchProgramsUseCase>();
 builder.Services.AddScoped<IProgramRepository, EfProgramRepository>();
 ```
 
-**Prueba del caso de uso sin base de datos** (`Rumbo.Application.Tests`): se crea un
+**Prueba del caso de uso sin base de datos** (`Nous.Application.Tests`): se crea un
 `FakeProgramRepository` en memoria que implementa `IProgramRepository` y se prueba `SearchProgramsUseCase` directamente.
 
 ## 6. Para agregar una funcionalidad nueva (receta)

@@ -5,7 +5,7 @@ cómo está hecho, dónde se hace cada cosa y qué te toca a ti**.
 
 ## 1. Qué construimos (en 4 líneas)
 
-**Rumbo** es una plataforma web de orientación vocacional.
+**Nous** (del griego *νοῦς*: mente, entendimiento) es una plataforma web de orientación vocacional.
 Un **estudiante** de grado 11 escribe una carrera (ej. *Ingeniería de Sistemas*) y ve qué universidades
 la ofrecen, con costo, duración, modalidad y ciudad. Puede comparar, guardar, hacer un test vocacional
 y pedir información. Cada **universidad** tiene un portal donde publica y mantiene sus programas.
@@ -14,10 +14,10 @@ y pedir información. Cada **universidad** tiene un portal donde publica y manti
 
 ```mermaid
 flowchart LR
-  E[Estudiante / Universidad / Admin] --> WEB[rumbo-web<br/>Next.js]
-  WEB --> CORE[rumbo-api-core<br/>C# .NET]
-  WEB --> REC[rumbo-recommender<br/>Java Spring Boot]
-  WEB --> NOT[rumbo-notifications<br/>Node.js]
+  E[Estudiante / Universidad / Admin] --> WEB[nous-web<br/>Next.js]
+  WEB --> CORE[nous-api-core<br/>C# .NET]
+  WEB --> REC[nous-recommender<br/>Java Spring Boot]
+  WEB --> NOT[nous-notifications<br/>Node.js]
   REC --> CORE
   CORE --> NOT
   CORE --> PG[(Azure Database<br/>for PostgreSQL)]
@@ -49,7 +49,7 @@ flowchart LR
 | Ver cómo se ven las pantallas | [12-diseno-ui.md](12-diseno-ui.md) |
 | Saber por qué se decidió algo | [adr/](adr/) |
 | Reportar un bug o pedir algo | *Issues* del repo afectado → plantilla |
-| Hacer una pregunta | *Discussions* de rumbo-docs → *Q&A*, o el canal del equipo |
+| Hacer una pregunta | *Discussions* de nous-docs → *Q&A*, o el canal del equipo |
 
 ## 4. Tu primer día (checklist)
 

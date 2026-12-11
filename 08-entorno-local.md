@@ -9,27 +9,27 @@
 ## 1. Clonar todos los repos uno al lado del otro
 
 ```bash
-mkdir rumbo && cd rumbo
-for r in rumbo-docs rumbo-infra rumbo-api-core rumbo-web rumbo-notifications rumbo-recommender; do
+mkdir nous && cd nous
+for r in nous-docs nous-infra nous-api-core nous-web nous-notifications nous-recommender; do
   gh repo clone rumbo-edu/$r
 done
 ```
 
 Queda así (Docker Compose depende de esta estructura):
 ```
-rumbo/
-├── rumbo-infra/          ← aquí está docker-compose.yml
-├── rumbo-api-core/
-├── rumbo-web/
-├── rumbo-notifications/
-├── rumbo-recommender/
-└── rumbo-docs/
+nous/
+├── nous-infra/          ← aquí está docker-compose.yml
+├── nous-api-core/
+├── nous-web/
+├── nous-notifications/
+├── nous-recommender/
+└── nous-docs/
 ```
 
 ## 2. Variables de entorno
 
 ```bash
-cd rumbo-infra
+cd nous-infra
 cp .env.example .env      # pide los valores reales en el canal privado del equipo, nunca por GitHub
 ```
 
@@ -61,10 +61,10 @@ docker compose --profile all up -d --build
 
 | Repo | Comando |
 |------|---------|
-| rumbo-api-core | `dotnet run --project src/Rumbo.Adapters.WebApi` |
-| rumbo-web | `npm install && npm run dev` |
-| rumbo-notifications | `npm install && npm run dev` |
-| rumbo-recommender | `./mvnw spring-boot:run` |
+| nous-api-core | `dotnet run --project src/Nous.Adapters.WebApi` |
+| nous-web | `npm install && npm run dev` |
+| nous-notifications | `npm install && npm run dev` |
+| nous-recommender | `./mvnw spring-boot:run` |
 
 Cada repo tiene su propio `README.md` con los detalles y su `.env.example`.
 

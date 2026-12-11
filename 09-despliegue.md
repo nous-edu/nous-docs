@@ -7,8 +7,8 @@ Decisión registrada en [adr/004-despliegue-en-azure.md](adr/004-despliegue-en-a
 | Entorno | Rama | Dónde corre | Base de datos | Se despliega |
 |---------|------|-------------|---------------|--------------|
 | **Local** | tu rama | Tu PC (Docker) | PostgreSQL en Docker | `docker compose` |
-| **Staging** | `develop` | Azure App Service, plan **F1 (gratis)** | `rumbo_stg` en Azure PostgreSQL | Automático al mergear en `develop` |
-| **Producción** | `main` | Azure App Service, plan **B1** | `rumbo_prod` en Azure PostgreSQL | Automático al mergear el release en `main` |
+| **Staging** | `develop` | Azure App Service, plan **F1 (gratis)** | `nous_stg` en Azure PostgreSQL | Automático al mergear en `develop` |
+| **Producción** | `main` | Azure App Service, plan **B1** | `nous_prod` en Azure PostgreSQL | Automático al mergear el release en `main` |
 
 ## 2. Recursos de Azure
 
@@ -18,14 +18,14 @@ flowchart TB
     D[develop] --> GA[GitHub Actions<br/>deploy.yml]
     M[main] --> GA
   end
-  subgraph AZ[Azure · grupo de recursos rg-rumbo]
-    subgraph STG[Plan asp-rumbo-stg · F1 gratis]
+  subgraph AZ[Azure · grupo de recursos rg-nous]
+    subgraph STG[Plan asp-nous-stg · F1 gratis]
       W1[web-stg] & C1[api-stg] & J1[recommender-stg] & N1[notifications-stg]
     end
-    subgraph PRD[Plan asp-rumbo-prod · B1]
+    subgraph PRD[Plan asp-nous-prod · B1]
       W2[web-prod] & C2[api-prod] & J2[recommender-prod] & N2[notifications-prod]
     end
-    PG[(Azure Database for PostgreSQL<br/>Flexible Server · B1ms<br/>rumbo_stg · rumbo_prod)]
+    PG[(Azure Database for PostgreSQL<br/>Flexible Server · B1ms<br/>nous_stg · nous_prod)]
     ST[Storage Account<br/>Blob: images-stg · images-prod]
     AI[Application Insights<br/>logs y errores]
   end
@@ -38,13 +38,13 @@ flowchart TB
 
 | Recurso | Nombre | Para qué | Costo aproximado* |
 |---------|--------|----------|-------------------|
-| Grupo de recursos | `rg-rumbo` | Agrupa todo; borrarlo borra todo | — |
-| App Service Plan Linux **F1** | `asp-rumbo-stg` | Los 4 servicios de staging | Gratis (60 min de CPU/día, se duerme) |
-| App Service Plan Linux **B1** | `asp-rumbo-prod` | Los 4 servicios de producción | ~USD 13/mes |
-| 8 Web Apps | `app-rumbo-<servicio>-<stg/prod>-<sufijo>` | Un servicio por entorno | Incluido en el plan |
-| Azure Database for PostgreSQL Flexible Server **B1ms**, 32 GB | `psql-rumbo-<sufijo>` | Bases `rumbo_stg` y `rumbo_prod`, cada una con esquemas `core` y `recommender` | Gratis 12 meses en servicios gratuitos de la cuenta; luego ~USD 15/mes |
-| Storage Account | `strumbo<sufijo>` | Logos y portadas de universidades (Blob) | Centavos |
-| Application Insights | `appi-rumbo` | Logs, errores y tiempos de respuesta | Gratis hasta 5 GB/mes |
+| Grupo de recursos | `rg-nous` | Agrupa todo; borrarlo borra todo | — |
+| App Service Plan Linux **F1** | `asp-nous-stg` | Los 4 servicios de staging | Gratis (60 min de CPU/día, se duerme) |
+| App Service Plan Linux **B1** | `asp-nous-prod` | Los 4 servicios de producción | ~USD 13/mes |
+| 8 Web Apps | `app-nous-<servicio>-<stg/prod>-<sufijo>` | Un servicio por entorno | Incluido en el plan |
+| Azure Database for PostgreSQL Flexible Server **B1ms**, 32 GB | `psql-nous-<sufijo>` | Bases `nous_stg` y `nous_prod`, cada una con esquemas `core` y `recommender` | Gratis 12 meses en servicios gratuitos de la cuenta; luego ~USD 15/mes |
+| Storage Account | `stnous<sufijo>` | Logos y portadas de universidades (Blob) | Centavos |
+| Application Insights | `appi-nous` | Logs, errores y tiempos de respuesta | Gratis hasta 5 GB/mes |
 
 \* Precios de referencia: verifícalos en la calculadora de Azure antes de crear. Con **Azure for Students**
 (USD 100 de crédito, sin tarjeta) esto alcanza para varios meses. **Configura una alerta de presupuesto**
@@ -59,12 +59,12 @@ en *Cost Management* (por ejemplo USD 20/mes) para que nadie se lleve sorpresas.
 
 ## 4. Crear la infraestructura (una sola vez)
 
-Responsable: CS-1. Script: [`rumbo-infra/azure/provision.sh`](https://github.com/rumbo-edu/rumbo-infra/blob/develop/azure/provision.sh).
+Responsable: CS-1. Script: [`nous-infra/azure/provision.sh`](https://github.com/rumbo-edu/nous-infra/blob/develop/azure/provision.sh).
 
 ```bash
 # Requisitos: Azure CLI (az) y GitHub CLI (gh) con sesión iniciada
 az login
-cd rumbo-infra/azure
+cd nous-infra/azure
 cp provision.env.example provision.env    # completar: región, sufijo único, contraseña de PostgreSQL
 ./provision.sh
 ```
@@ -92,7 +92,7 @@ Si el repo aún no tiene código o Azure aún no está configurado, el workflow 
 
 | Servicio | Qué se publica | Comando de inicio en App Service |
 |----------|----------------|----------------------------------|
-| api-core | `dotnet publish` del proyecto `Rumbo.Adapters.WebApi` | Automático (.NET) |
+| api-core | `dotnet publish` del proyecto `Nous.Adapters.WebApi` | Automático (.NET) |
 | recommender | El `.jar` de `./mvnw package` | Automático (Java SE), `SERVER_PORT=80` |
 | notifications | `dist/` + `node_modules` de producción | `node dist/index.js` |
 | web | Salida `standalone` de Next.js | `node server.js` |
@@ -106,10 +106,10 @@ Localmente van en `.env` (nunca en git).
 
 | Variable | Servicios | Valor |
 |----------|-----------|-------|
-| `ConnectionStrings__Default` | api-core | `Host=psql-...postgres.database.azure.com;Database=rumbo_stg;Username=...;Password=...;Ssl Mode=Require;Search Path=core` |
-| `SPRING_DATASOURCE_URL` / `_USERNAME` / `_PASSWORD` | recommender | `jdbc:postgresql://psql-...:5432/rumbo_stg?sslmode=require&currentSchema=recommender` |
+| `ConnectionStrings__Default` | api-core | `Host=psql-...postgres.database.azure.com;Database=nous_stg;Username=...;Password=...;Ssl Mode=Require;Search Path=core` |
+| `SPRING_DATASOURCE_URL` / `_USERNAME` / `_PASSWORD` | recommender | `jdbc:postgresql://psql-...:5432/nous_stg?sslmode=require&currentSchema=recommender` |
 | `JWT_SECRET` | api-core, recommender, notifications | Aleatorio de 64+ caracteres, **igual en los tres**, distinto en staging y producción |
-| `JWT_ISSUER` | los tres | `rumbo-api-core` |
+| `JWT_ISSUER` | los tres | `nous-api-core` |
 | `INTERNAL_API_KEY` | api-core, notifications | Llave para llamadas internas |
 | `WEB_URL` | backends | URL de la web (CORS) |
 | `CORE_API_URL` | recommender | URL de api-core |
@@ -117,17 +117,17 @@ Localmente van en `.env` (nunca en git).
 | `AZURE_STORAGE_CONNECTION_STRING`, `AZURE_STORAGE_CONTAINER` | notifications | Storage Account y `images-stg` / `images-prod` |
 | `RESEND_API_KEY`, `MAIL_FROM` | notifications | Proveedor de correo |
 | `APPLICATIONINSIGHTS_CONNECTION_STRING` | todos | Logs |
-| `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_RECOMMENDER_URL`, `NEXT_PUBLIC_NOTIFICATIONS_URL` | web | Se leen **al compilar**: están como *variables* del repo rumbo-web en GitHub (`*_STAGING` / `*_PROD`) |
+| `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_RECOMMENDER_URL`, `NEXT_PUBLIC_NOTIFICATIONS_URL` | web | Se leen **al compilar**: están como *variables* del repo nous-web en GitHub (`*_STAGING` / `*_PROD`) |
 
 ## 7. Base de datos en Azure
 
-- **Un servidor**, dos bases (`rumbo_stg`, `rumbo_prod`). Cada base tiene los esquemas `core` (api-core) y `recommender` (Java).
+- **Un servidor**, dos bases (`nous_stg`, `nous_prod`). Cada base tiene los esquemas `core` (api-core) y `recommender` (Java).
 - Conexión siempre con **SSL** (`Ssl Mode=Require` / `sslmode=require`).
 - Firewall: permitido el acceso desde servicios de Azure. Para conectarte desde tu PC con DBeaver/pgAdmin,
   CS-1 agrega tu IP: `az postgres flexible-server firewall-rule create ...` (y la quita al terminar).
 - **Backups** automáticos de 7 días incluidos. Antes de un release con migraciones que borren o renombren columnas,
   revisarlas en el PR con cuidado.
-- Nunca se trabaja contra `rumbo_prod` desde local.
+- Nunca se trabaja contra `nous_prod` desde local.
 
 ## 8. URLs
 

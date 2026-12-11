@@ -14,11 +14,11 @@ Azure for Students y queremos experiencia real con servicios administrados para 
 
 ## Decisión
 - **App Service Linux** para los 4 servicios: plan **F1** (staging) y **B1** (producción).
-- **Azure Database for PostgreSQL – Flexible Server** (B1ms) con dos bases (`rumbo_stg`, `rumbo_prod`) y un esquema por servicio.
+- **Azure Database for PostgreSQL – Flexible Server** (B1ms) con dos bases (`nous_stg`, `nous_prod`) y un esquema por servicio.
 - **Azure Blob Storage** para imágenes (reemplaza a Cloudinary).
 - **Application Insights** para logs.
 - Despliegue desde **GitHub Actions** con *publish profile* (no requiere permisos de administrador del directorio de Azure).
-- Infraestructura creada con un script de Azure CLI versionado (`rumbo-infra/azure/provision.sh`).
+- Infraestructura creada con un script de Azure CLI versionado (`nous-infra/azure/provision.sh`).
 
 ## Consecuencias
 - Un solo integrante (CS-1) administra la suscripción; el resto despliega solo con merges.

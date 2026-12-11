@@ -14,7 +14,7 @@ sin reescribir el negocio.
 3. **Clean Architecture completa** — similar a hexagonal pero con más capas y conceptos; demasiado para el tamaño del proyecto.
 
 ## Decisión
-**Hexagonal** en rumbo-api-core, rumbo-recommender y rumbo-notifications, con la **misma estructura conceptual**
+**Hexagonal** en nous-api-core, nous-recommender y nous-notifications, con la **misma estructura conceptual**
 (dominio, aplicación con puertos de entrada/salida, adaptadores de entrada/salida, raíz de composición)
 en los tres lenguajes. El frontend se organiza por funcionalidades y aísla el acceso HTTP.
 Detalle y ejemplos en [03-arquitectura-hexagonal.md](../03-arquitectura-hexagonal.md).
@@ -22,4 +22,4 @@ Detalle y ejemplos en [03-arquitectura-hexagonal.md](../03-arquitectura-hexagona
 ## Consecuencias
 - Los casos de uso se prueban sin base de datos, con puertos falsos.
 - Pruebas automáticas de arquitectura (NetArchTest, ArchUnit, dependency-cruiser) bloquean PRs que rompan la regla.
-- Más archivos por funcionalidad: se acepta a cambio de claridad. En rumbo-api-core el trabajo se reparte por módulo vertical.
+- Más archivos por funcionalidad: se acepta a cambio de claridad. En nous-api-core el trabajo se reparte por módulo vertical.

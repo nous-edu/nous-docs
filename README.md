@@ -1,6 +1,6 @@
-# Rumbo · Documentación del proyecto
+# Nous · Documentación del proyecto
 
-**Rumbo** es una plataforma de orientación vocacional para estudiantes que están terminando
+**Nous** (del griego *νοῦς*: mente, entendimiento) es una plataforma de orientación vocacional para estudiantes que están terminando
 grado 11. El estudiante busca una carrera (por ejemplo, *Ingeniería de Sistemas*) y ve qué
 universidades la ofrecen, con costo, duración, modalidad, ciudad y requisitos. Las universidades
 tienen su propio portal para publicar y mantener esa información.
@@ -36,12 +36,12 @@ tienen su propio portal para publicar y mantener esa información.
 
 | Repo | Stack | Equipo dueño |
 |------|-------|--------------|
-| [rumbo-api-core](https://github.com/rumbo-edu/rumbo-api-core) | C# · ASP.NET Core 10 · EF Core · PostgreSQL · hexagonal | `dotnet` |
-| [rumbo-web](https://github.com/rumbo-edu/rumbo-web) | Next.js · TypeScript · Tailwind | `node` |
-| [rumbo-notifications](https://github.com/rumbo-edu/rumbo-notifications) | Node.js · Express · TypeScript · hexagonal | `node` |
-| [rumbo-recommender](https://github.com/rumbo-edu/rumbo-recommender) | Java 21 · Spring Boot · hexagonal | `java` |
-| [rumbo-infra](https://github.com/rumbo-edu/rumbo-infra) | Docker Compose · scripts de Azure | `maintainers` |
-| [rumbo-docs](https://github.com/rumbo-edu/rumbo-docs) | Markdown · Mermaid | todos |
+| [nous-api-core](https://github.com/rumbo-edu/nous-api-core) | C# · ASP.NET Core 10 · EF Core · PostgreSQL · hexagonal | `dotnet` |
+| [nous-web](https://github.com/rumbo-edu/nous-web) | Next.js · TypeScript · Tailwind | `node` |
+| [nous-notifications](https://github.com/rumbo-edu/nous-notifications) | Node.js · Express · TypeScript · hexagonal | `node` |
+| [nous-recommender](https://github.com/rumbo-edu/nous-recommender) | Java 21 · Spring Boot · hexagonal | `java` |
+| [nous-infra](https://github.com/rumbo-edu/nous-infra) | Docker Compose · scripts de Azure | `maintainers` |
+| [nous-docs](https://github.com/rumbo-edu/nous-docs) | Markdown · Mermaid | todos |
 
-**Tablero:** pestaña *Projects* de la organización → *Rumbo · Tablero del proyecto*.
+**Tablero:** pestaña *Projects* de la organización → *Nous · Tablero del proyecto*.
 **Ideas nuevas:** pestaña *Discussions* de este repo → categoría *Ideas*.

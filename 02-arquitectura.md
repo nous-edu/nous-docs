@@ -12,13 +12,13 @@ flowchart LR
     U[Estudiante / Universidad / Admin] --> WEB
 
     subgraph Frontend
-      WEB[rumbo-web<br/>Next.js · Node]
+      WEB[nous-web<br/>Next.js · Node]
     end
 
     subgraph Backend
-      CORE[rumbo-api-core<br/>ASP.NET Core · C#]
-      REC[rumbo-recommender<br/>Spring Boot · Java]
-      NOT[rumbo-notifications<br/>Express · Node]
+      CORE[nous-api-core<br/>ASP.NET Core · C#]
+      REC[nous-recommender<br/>Spring Boot · Java]
+      NOT[nous-notifications<br/>Express · Node]
     end
 
     WEB -- REST + JWT --> CORE
@@ -37,16 +37,16 @@ flowchart LR
 
 | Servicio | Responsabilidad | Stack | Puerto local |
 |----------|-----------------|-------|--------------|
-| **rumbo-api-core** | Usuarios y autenticación (emite el JWT), universidades, carreras, programas, búsqueda, favoritos, solicitudes de información, moderación admin | .NET 10, ASP.NET Core Web API, EF Core + Npgsql, FluentValidation, Swagger · hexagonal | 5080 |
-| **rumbo-recommender** | Test vocacional (modelo RIASEC), cálculo del perfil, recomendación de carreras, historial | Java 21, Spring Boot 3, Spring Data JPA, Flyway, Spring Security (JWT) · hexagonal | 8081 |
-| **rumbo-notifications** | Subida de imágenes (Azure Blob Storage), correos transaccionales y sus plantillas | Node.js 24, Express, TypeScript, Zod, Vitest, SDK de Azure Storage · hexagonal | 3001 |
-| **rumbo-web** | Portal estudiante, portal universidad, panel admin | Next.js (App Router), TypeScript, Tailwind CSS · organizado por funcionalidades | 3000 |
+| **nous-api-core** | Usuarios y autenticación (emite el JWT), universidades, carreras, programas, búsqueda, favoritos, solicitudes de información, moderación admin | .NET 10, ASP.NET Core Web API, EF Core + Npgsql, FluentValidation, Swagger · hexagonal | 5080 |
+| **nous-recommender** | Test vocacional (modelo RIASEC), cálculo del perfil, recomendación de carreras, historial | Java 21, Spring Boot 3, Spring Data JPA, Flyway, Spring Security (JWT) · hexagonal | 8081 |
+| **nous-notifications** | Subida de imágenes (Azure Blob Storage), correos transaccionales y sus plantillas | Node.js 24, Express, TypeScript, Zod, Vitest, SDK de Azure Storage · hexagonal | 3001 |
+| **nous-web** | Portal estudiante, portal universidad, panel admin | Next.js (App Router), TypeScript, Tailwind CSS · organizado por funcionalidades | 3000 |
 
 ### Reglas de arquitectura
 
 1. **Cada servicio es dueño de sus datos.** Una sola base PostgreSQL con un **esquema por servicio**
    (`core`, `recommender`). Ningún servicio lee tablas de otro: si necesita datos, llama a su API.
-2. **Autenticación única.** `rumbo-api-core` emite el JWT (HS256, secreto `JWT_SECRET`). Los demás
+2. **Autenticación única.** `nous-api-core` emite el JWT (HS256, secreto `JWT_SECRET`). Los demás
    servicios solo lo **validan** con el mismo secreto. El token lleva `sub` (id de usuario), `role`
    (`Student` | `University` | `Admin`) y `universityId` cuando aplica.
 3. **Llamadas internas** entre servicios (ej. api-core → notifications) usan el header `x-api-key`
@@ -139,7 +139,7 @@ Esquema `recommender` (dueño: Java): `question`, `question_option` (con puntaje
 
 > El detalle vivo está en Swagger de cada servicio y en `api/` de este repo.
 
-### rumbo-api-core
+### nous-api-core
 | Método | Ruta | Rol | Descripción |
 |--------|------|-----|-------------|
 | POST | `/api/auth/register` | público | Registro de estudiante |
@@ -160,14 +160,14 @@ Esquema `recommender` (dueño: Java): `question`, `question_option` (con puntaje
 | POST | `/api/admin/universities/{id}/approve` · `/reject` | Admin | Moderación |
 | POST/PUT/DELETE | `/api/admin/careers` | Admin | Catálogo de carreras |
 
-### rumbo-recommender
+### nous-recommender
 | Método | Ruta | Rol | Descripción |
 |--------|------|-----|-------------|
 | GET | `/api/test/questions` | público | Preguntas del test |
 | POST | `/api/test/attempts` | Student | Envía respuestas → `{ scores: {R,I,A,S,E,C}, topAreas, recommendedCareers[] }` |
 | GET | `/api/test/attempts/me` | Student | Historial |
 
-### rumbo-notifications
+### nous-notifications
 | Método | Ruta | Acceso | Descripción |
 |--------|------|--------|-------------|
 | POST | `/api/uploads/image` | JWT University/Admin | Sube imagen → `{ url }` |

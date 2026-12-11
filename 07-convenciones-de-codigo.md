@@ -14,7 +14,7 @@ Aquí van las reglas de estilo, cómo probar y qué cuidar en seguridad.
 - Variables nuevas → se agregan a `.env.example` y a [09-despliegue.md](09-despliegue.md).
 - `.editorconfig` en cada repo define indentación y finales de línea.
 
-## 2. C# · rumbo-api-core
+## 2. C# · nous-api-core
 
 - .NET 10, `Nullable` y `ImplicitUsings` habilitados, `TreatWarningsAsErrors` en Domain y Application.
 - `PascalCase` para clases, métodos y propiedades; `_camelCase` para campos privados; `I` al inicio de las interfaces.
@@ -22,22 +22,22 @@ Aquí van las reglas de estilo, cómo probar y qué cuidar en seguridad.
 - Casos de uso: `<Verbo><Sustantivo>UseCase` con su `Command` (escribe) o `Query` (lee).
 - Métodos async terminan en `Async` y reciben `CancellationToken`.
 - Validación de entrada con FluentValidation en la capa de aplicación; reglas de negocio en el dominio.
-- Nunca se devuelven entidades: siempre DTOs. El mapeo entidad ↔ tabla vive solo en `Rumbo.Adapters.Persistence`.
+- Nunca se devuelven entidades: siempre DTOs. El mapeo entidad ↔ tabla vive solo en `Nous.Adapters.Persistence`.
 - Formato: `dotnet format` antes del PR (el CI lo verifica).
-- Migraciones: `dotnet ef migrations add <Nombre> -p src/Rumbo.Adapters.Persistence -s src/Rumbo.Adapters.WebApi`.
+- Migraciones: `dotnet ef migrations add <Nombre> -p src/Nous.Adapters.Persistence -s src/Nous.Adapters.WebApi`.
 
-## 3. Node / TypeScript · rumbo-web y rumbo-notifications
+## 3. Node / TypeScript · nous-web y nous-notifications
 
 - TypeScript `strict`. Nada de `any` salvo justificado en el PR.
 - ESLint + Prettier; `npm run lint` debe pasar.
 - `camelCase` para variables y funciones, `PascalCase` para componentes, clases y tipos; componentes en `PascalCase.tsx`.
-- **rumbo-notifications**: los casos de uso reciben sus puertos por constructor; solo `container.ts` crea adaptadores.
+- **nous-notifications**: los casos de uso reciben sus puertos por constructor; solo `container.ts` crea adaptadores.
   Validación de requests con Zod en `adapters/in/http/schemas`.
-- **rumbo-web**: componentes de servidor por defecto; `"use client"` solo cuando haga falta.
+- **nous-web**: componentes de servidor por defecto; `"use client"` solo cuando haga falta.
   Ningún componente llama `fetch` directo: se usa `src/features/<x>/api.ts`, que usa `src/shared/api/httpClient.ts`.
   `next.config` con `output: 'standalone'` (lo necesita el despliegue en Azure).
 
-## 4. Java · rumbo-recommender
+## 4. Java · nous-recommender
 
 - Java 21, Spring Boot 3, Maven Wrapper (`./mvnw`).
 - `domain` sin anotaciones de Spring ni JPA. Las entidades JPA viven en `adapter/out/persistence/entity`.
