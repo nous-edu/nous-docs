@@ -1,0 +1,15 @@
+{
+  "_endpoint": "POST /api/auth/login (nous-api-core)",
+  "request": { "email": "ana.perez@correo.com", "password": "********" },
+  "response_200": {
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+    "expiresAt": "2026-12-15T22:00:00Z",
+    "user": {
+      "id": "6f1c2d3e-0000-4000-8000-000000000001",
+      "email": "ana.perez@correo.com",
+      "fullName": "Ana Pérez",
+      "role": "Student",
+      "city": "Medellín"
+    }
+  }
+}

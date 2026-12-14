@@ -1,0 +1,18 @@
+{
+  "_endpoint": "GET /api/universities/{id} (nous-api-core). GET /api/me/university devuelve lo mismo más \"status\".",
+  "response_200": {
+    "id": "c0000000-0000-4000-8000-000000000001",
+    "name": "Universidad de Ejemplo",
+    "nit": "890000000-1",
+    "type": "Privada",
+    "city": "Medellín",
+    "website": "https://ejemplo.edu.co",
+    "logoUrl": "https://stnous.blob.core.windows.net/images-prod/u1.webp",
+    "coverImageUrl": "https://stnous.blob.core.windows.net/images-prod/u1-portada.webp",
+    "description": "Universidad privada con 50 años de trayectoria.",
+    "highQualityAccreditation": true,
+    "programs": [
+      { "id": "d0000000-0000-4000-8000-000000000100", "title": "Ingeniería de Sistemas", "level": "Profesional", "modality": "Presencial", "costPerSemester": 7850000 }
+    ]
+  }
+}

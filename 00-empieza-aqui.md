@@ -57,7 +57,8 @@ flowchart LR
 - [ ] Lee esta página, [01](01-vision-y-alcance.md), [03](03-arquitectura-hexagonal.md) y [05](05-flujo-de-trabajo.md).
 - [ ] Busca tu código (CS-1, ND-2, JV-1...) en [04-equipo-y-responsabilidades.md](04-equipo-y-responsabilidades.md).
 - [ ] Instala lo de tu stack: [08-entorno-local.md](08-entorno-local.md).
-- [ ] Clona los repos y levanta la base de datos con Docker.
+- [ ] Conéctate a GitHub y clona los repos con la [guía de conexión](guias/GUIA-00-conectarse-a-github.md).
+- [ ] Levanta la base de datos con Docker ([08-entorno-local.md](08-entorno-local.md)).
 - [ ] Pide los valores del `.env` en el canal privado del equipo.
 - [ ] Toma tu primer issue del Sprint 0 en el tablero, asígnatelo y muévelo a *En progreso*.
 - [ ] Abre tu primer Pull Request hacia `develop`.

@@ -1,0 +1,15 @@
+{
+  "_endpoint": "GET /api/test/questions (nous-recommender, público)",
+  "response_200": [
+    {
+      "id": 1,
+      "text": "Me gusta armar o reparar aparatos.",
+      "options": [
+        { "id": 11, "text": "Nada", "value": 0 },
+        { "id": 12, "text": "Un poco", "value": 1 },
+        { "id": 13, "text": "Bastante", "value": 2 },
+        { "id": 14, "text": "Mucho", "value": 3 }
+      ]
+    }
+  ]
+}

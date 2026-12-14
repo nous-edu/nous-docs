@@ -140,6 +140,8 @@ Localmente van en `.env` (nunca en git).
 
 ## 9. Checklist de release a producción
 
+> La lista completa para marcar en cada release está en [13-checklist-despliegue.md](13-checklist-despliegue.md).
+
 1. Todo lo del sprint en *Hecho* y probado en staging por el QA del sprint.
 2. PR `develop → main` (`release: sprint N`) en cada repo con cambios, aprobado por un maintainer.
 3. Migraciones revisadas (no borran datos).

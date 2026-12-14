@@ -1,0 +1,15 @@
+{
+  "_endpoint": "POST /api/programs/{id}/info-requests (Student) · GET /api/me/university/info-requests (University)",
+  "request": { "message": "Quisiera saber si hay becas para este programa.", "phone": "3001234567" },
+  "response_201": {
+    "id": "e0000000-0000-4000-8000-000000000500",
+    "programId": "d0000000-0000-4000-8000-000000000100",
+    "programTitle": "Ingeniería de Sistemas",
+    "studentName": "Ana Pérez",
+    "studentEmail": "ana.perez@correo.com",
+    "message": "Quisiera saber si hay becas para este programa.",
+    "phone": "3001234567",
+    "status": "New",
+    "createdAt": "2026-12-14T15:30:00Z"
+  }
+}

@@ -39,7 +39,7 @@ Aquí van las reglas de estilo, cómo probar y qué cuidar en seguridad.
 
 ## 4. Java · nous-recommender
 
-- Java 21, Spring Boot 3, Maven Wrapper (`./mvnw`).
+- Java 21, Spring Boot 4, Maven Wrapper (`./mvnw`).
 - `domain` sin anotaciones de Spring ni JPA. Las entidades JPA viven en `adapter/out/persistence/entity`.
 - Puertos: `<Accion>UseCase` (entrada), `<Algo>Port` (salida). Adaptadores: `<Tecnologia><Algo>Adapter`.
 - DTOs y comandos con `record`. Inyección por constructor (sin `@Autowired` en campos).

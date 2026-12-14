@@ -35,6 +35,8 @@ cp .env.example .env      # pide los valores reales en el canal privado del equi
 
 ## 3. Levantar
 
+> **Atajo:** desde `nous-infra`, `make up` hace lo de la opción A, `make todo` lo de la opción B y `make help` muestra el resto.
+
 **Opción A — solo dependencias** (lo normal mientras desarrollas tu servicio con tu IDE):
 ```bash
 docker compose up -d postgres azurite    # PostgreSQL + emulador de Azure Blob Storage
