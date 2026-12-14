@@ -1,0 +1,8 @@
+{
+  "_descripcion": "Formato de error de TODOS los servicios (ProblemDetails, RFC 9457)",
+  "response_400": { "status": 400, "type": "program_incomplete", "title": "Un programa necesita costo y duración para publicarse" },
+  "response_400_validacion": { "status": 400, "type": "validation_error", "title": "Datos inválidos", "errors": { "email": ["El correo no es válido"] } },
+  "response_401": { "status": 401, "type": "unauthorized", "title": "Inicia sesión para continuar" },
+  "response_403": { "status": 403, "type": "forbidden", "title": "No tienes permiso para esta acción" },
+  "response_404": { "status": 404, "type": "not_found", "title": "El recurso no existe" }
+}

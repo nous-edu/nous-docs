@@ -1,0 +1,13 @@
+{
+  "_endpoint": "GET /api/admin/universities?status=Pending (Admin) · POST /api/admin/universities/{id}/approve | /reject",
+  "reject_request": { "reason": "El NIT no coincide con el registro oficial." },
+  "response_200": {
+    "items": [
+      { "id": "c0000000-0000-4000-8000-000000000009", "name": "Instituto Nuevo", "nit": "900000000-9", "city": "Cali", "type": "Privada", "status": "Pending", "ownerEmail": "admisiones@instituto.edu.co", "createdAt": "2026-12-13T10:00:00Z" }
+    ],
+    "page": 1,
+    "pageSize": 20,
+    "totalItems": 1,
+    "totalPages": 1
+  }
+}

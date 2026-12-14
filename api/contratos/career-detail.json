@@ -1,0 +1,16 @@
+{
+  "_endpoint": "GET /api/careers/{slug} (nous-api-core)",
+  "response_200": {
+    "id": "a1b2c3d4-0000-4000-8000-000000000010",
+    "name": "Ingeniería de Sistemas",
+    "slug": "ingenieria-de-sistemas",
+    "knowledgeArea": "Ingeniería",
+    "riasecCodes": "IR",
+    "description": "Diseña, construye y mantiene sistemas de software e infraestructura tecnológica.",
+    "graduateProfile": "Profesional capaz de analizar problemas y desarrollar soluciones de software.",
+    "jobField": "Desarrollo de software, ciberseguridad, datos, consultoría TI.",
+    "universities": [
+      { "id": "c0000000-0000-4000-8000-000000000001", "name": "Universidad de Ejemplo", "city": "Medellín", "type": "Privada", "logoUrl": "https://stnous.blob.core.windows.net/images-prod/u1.webp" }
+    ]
+  }
+}

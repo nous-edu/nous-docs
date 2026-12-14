@@ -38,7 +38,7 @@ flowchart LR
 | Servicio | Responsabilidad | Stack | Puerto local |
 |----------|-----------------|-------|--------------|
 | **nous-api-core** | Usuarios y autenticación (emite el JWT), universidades, carreras, programas, búsqueda, favoritos, solicitudes de información, moderación admin | .NET 10, ASP.NET Core Web API, EF Core + Npgsql, FluentValidation, Swagger · hexagonal | 5080 |
-| **nous-recommender** | Test vocacional (modelo RIASEC), cálculo del perfil, recomendación de carreras, historial | Java 21, Spring Boot 3, Spring Data JPA, Flyway, Spring Security (JWT) · hexagonal | 8081 |
+| **nous-recommender** | Test vocacional (modelo RIASEC), cálculo del perfil, recomendación de carreras, historial | Java 21, Spring Boot 4, Spring Data JPA, Flyway, Spring Security (JWT) · hexagonal | 8081 |
 | **nous-notifications** | Subida de imágenes (Azure Blob Storage), correos transaccionales y sus plantillas | Node.js 24, Express, TypeScript, Zod, Vitest, SDK de Azure Storage · hexagonal | 3001 |
 | **nous-web** | Portal estudiante, portal universidad, panel admin | Next.js (App Router), TypeScript, Tailwind CSS · organizado por funcionalidades | 3000 |
 

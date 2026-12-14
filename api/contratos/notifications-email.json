@@ -1,0 +1,10 @@
+{
+  "_endpoint": "POST /internal/emails (nous-notifications). Header x-api-key: INTERNAL_API_KEY. Solo lo llama nous-api-core.",
+  "_templates": "welcome | university-approved | university-rejected | info-request-received",
+  "request": {
+    "to": "admisiones@ejemplo.edu.co",
+    "template": "info-request-received",
+    "data": { "universityName": "Universidad de Ejemplo", "programTitle": "Ingeniería de Sistemas", "studentName": "Ana Pérez", "message": "Quisiera saber si hay becas." }
+  },
+  "response_202": { "id": "email_01J...", "status": "queued" }
+}

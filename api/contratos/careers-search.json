@@ -1,0 +1,19 @@
+{
+  "_endpoint": "GET /api/careers?q=sistemas&area=Ingeniería&page=1 (nous-api-core)",
+  "response_200": {
+    "items": [
+      {
+        "id": "a1b2c3d4-0000-4000-8000-000000000010",
+        "name": "Ingeniería de Sistemas",
+        "slug": "ingenieria-de-sistemas",
+        "knowledgeArea": "Ingeniería",
+        "riasecCodes": "IR",
+        "programsCount": 14
+      }
+    ],
+    "page": 1,
+    "pageSize": 20,
+    "totalItems": 1,
+    "totalPages": 1
+  }
+}

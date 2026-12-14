@@ -1,0 +1,5 @@
+{
+  "_endpoint": "POST /api/uploads/image (nous-notifications, JWT University o Admin). multipart/form-data, campo \"file\": jpg, png o webp de hasta 2 MB",
+  "response_201": { "url": "https://stnous.blob.core.windows.net/images-prod/2026/12/0b6f-logo.webp" },
+  "response_400": { "status": 400, "type": "image_invalid", "title": "Solo se permiten imágenes jpg, png o webp de hasta 2 MB" }
+}

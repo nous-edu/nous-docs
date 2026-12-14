@@ -1,0 +1,29 @@
+{
+  "_endpoint": "GET /api/programs?careerId=&city=&modality=&type=&level=&maxCost=&sort=cost_asc&page=1 (nous-api-core)",
+  "_valores": {
+    "modality": "Presencial | Virtual | Hibrido",
+    "type": "Publica | Privada",
+    "level": "Tecnico | Tecnologo | Profesional",
+    "sort": "relevance | cost_asc | cost_desc | duration_asc"
+  },
+  "response_200": {
+    "items": [
+      {
+        "id": "d0000000-0000-4000-8000-000000000100",
+        "title": "Ingeniería de Sistemas",
+        "careerSlug": "ingenieria-de-sistemas",
+        "level": "Profesional",
+        "modality": "Presencial",
+        "schedule": "Diurna",
+        "city": "Medellín",
+        "durationSemesters": 10,
+        "costPerSemester": 7850000,
+        "university": { "id": "c0000000-0000-4000-8000-000000000001", "name": "Universidad de Ejemplo", "type": "Privada", "logoUrl": "https://stnous.blob.core.windows.net/images-prod/u1.webp", "highQualityAccreditation": true }
+      }
+    ],
+    "page": 1,
+    "pageSize": 20,
+    "totalItems": 1,
+    "totalPages": 1
+  }
+}
