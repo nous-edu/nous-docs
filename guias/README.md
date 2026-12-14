@@ -9,6 +9,7 @@ Se escriben primero para las tareas que **bloquean a otros** (ver *Cuellos de bo
 
 | Guía | Para | Issue | Desbloquea a |
 |---|---|---|---|
+| [GUIA-00-conectarse-a-github.md](GUIA-00-conectarse-a-github.md) | **Todos** (primer día y cada PC nuevo) | — | Poder clonar, hacer push y usar la IA sin error 403 |
 | [GUIA-CS1-base-api-core.md](GUIA-CS1-base-api-core.md) | @ChrisOnfroy (CS-1) | [nous-api-core#3](https://github.com/nous-edu/nous-api-core/issues/3) | CS-2, CS-3 y todo el backend C# |
 | [GUIA-ND1-base-web.md](GUIA-ND1-base-web.md) | @rodriguezvjhona-droid (ND-1) | [nous-web#3](https://github.com/nous-edu/nous-web/issues/3) | Todas las pantallas (ND-1 y LP) |
 | [GUIA-JV1-base-recommender.md](GUIA-JV1-base-recommender.md) | @IsaacRG5 (JV-1) | [nous-recommender#3](https://github.com/nous-edu/nous-recommender/issues/3) | El test vocacional en la web |

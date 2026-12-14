@@ -10,7 +10,7 @@ tienen su propio portal para publicar y mantener esa información.
 
 ## Índice
 
-**¿Eres nuevo? Empieza por [00-empieza-aqui.md](00-empieza-aqui.md).**
+**¿Eres nuevo? Empieza por [00-empieza-aqui.md](00-empieza-aqui.md)** y conéctate con la [guía de conexión a GitHub](guias/GUIA-00-conectarse-a-github.md).
 
 | # | Documento | Para qué sirve |
 |---|-----------|----------------|
