@@ -112,7 +112,7 @@ spring:
   application:
     name: nous-recommender
   datasource:
-    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/nous?currentSchema=recommender}
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5433/nous?currentSchema=recommender}
     username: ${SPRING_DATASOURCE_USERNAME:nous}
     password: ${SPRING_DATASOURCE_PASSWORD:nous_local_123}
   jpa:

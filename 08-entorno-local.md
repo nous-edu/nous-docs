@@ -56,7 +56,7 @@ docker compose --profile all up -d --build
 | api-core (Swagger) | http://localhost:5080/swagger |
 | recommender | http://localhost:8081/actuator/health |
 | notifications | http://localhost:3001/health |
-| PostgreSQL | `localhost:5432` · usuario/clave en `.env` |
+| PostgreSQL | `localhost:5433` (dentro de Compose: `postgres:5432`) · usuario/clave en `.env` |
 | Azurite (Blob) | `http://localhost:10000/devstoreaccount1` |
 
 ## 4. Correr tu servicio desde el IDE

@@ -328,7 +328,7 @@ public class ErrorHandlingMiddleware(RequestDelegate next, ILogger<ErrorHandling
     }
   },
   "ConnectionStrings": {
-    "Default": "Host=localhost;Port=5432;Database=nous;Username=nous;Password=nous_local_123;Search Path=core"
+    "Default": "Host=localhost;Port=5433;Database=nous;Username=nous;Password=nous_local_123;Search Path=core"
   },
   "WEB_URL": "http://localhost:3000"
 }
