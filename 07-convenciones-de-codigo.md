@@ -8,7 +8,7 @@ Aquí van las reglas de estilo, cómo probar y qué cuidar en seguridad.
 - Código, nombres de variables, clases y endpoints **en inglés**. Documentación, issues y PRs **en español**.
 - Endpoints REST en plural y kebab-case: `/api/info-requests`, no `/api/getInfoRequest`.
 - JSON en `camelCase`. Fechas en ISO 8601 UTC (`2026-12-10T15:00:00Z`). Dinero en pesos colombianos, sin decimales.
-- Errores: `{ "error": "program_not_found", "message": "El programa no existe" }` con el código HTTP correcto
+- Errores: ProblemDetails `{ "status": 404, "type": "program_not_found", "title": "El programa no existe" }` (ver [error.json](api/contratos/error.json)) con el código HTTP correcto
   (400 datos inválidos, 401 sin sesión, 403 sin permiso, 404 no existe, 409 conflicto, 422 regla de negocio, 500 error interno).
 - Paginación: `?page=1&pageSize=20` → `{ items: [], page, pageSize, totalItems, totalPages }`.
 - Variables nuevas → se agregan a `.env.example` y a [09-despliegue.md](09-despliegue.md).

@@ -54,7 +54,7 @@ flowchart LR
 4. **Contrato primero.** Antes de implementar un endpoint que otro equipo consume, se publica en
    OpenAPI (Swagger) y se acuerda en el issue. El frontend puede trabajar con datos simulados mientras tanto.
 5. **Configuración por variables de entorno.** Nada de URLs, contraseñas o llaves en el código.
-6. Todas las respuestas de error siguen el formato `{ "error": "codigo", "message": "texto legible" }`.
+6. Todas las respuestas de error usan **ProblemDetails** (RFC 9457): `{ "status": 404, "type": "not_found", "title": "El recurso no existe" }`. Ver [api/contratos/error.json](api/contratos/error.json).
 
 ## Modelo de datos (esquema `core`)
 
