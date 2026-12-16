@@ -123,6 +123,8 @@ Localmente van en `.env` (nunca en git).
 
 - **Un servidor**, dos bases (`nous_stg`, `nous_prod`). Cada base tiene los esquemas `core` (api-core) y `recommender` (Java).
 - Conexión siempre con **SSL** (`Ssl Mode=Require` / `sslmode=require`).
+- **Un usuario por servicio y ambiente**, dueño solo de su esquema: `nous_core_stg` / `nous_core_prod` (esquema `core`) y `nous_recommender_stg` / `nous_recommender_prod` (esquema `recommender`). Las apps nunca usan el administrador; ese queda solo para `provision.sh` y para LP. Las claves las genera `provision.sh` y van directo a la configuración de cada Web App.
+- Las migraciones no deben ejecutar `CREATE SCHEMA` sin comprobar antes si existe: el esquema ya lo crea `provision.sh` y el usuario del servicio no tiene permiso para crear esquemas.
 - Firewall: permitido el acceso desde servicios de Azure. Para conectarte desde tu PC con DBeaver/pgAdmin,
   LP agrega tu IP: `az postgres flexible-server firewall-rule create ...` (y la quita al terminar).
 - **Backups** automáticos de 7 días incluidos. Antes de un release con migraciones que borren o renombren columnas,
