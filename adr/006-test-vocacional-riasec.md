@@ -154,4 +154,18 @@ los estudiantes y se guarda en la columna de posición del banco de preguntas (H
   el adaptador pide las carreras paginadas y filtra en Java.
 
 ## Consecuencias
-*(se completa al final)*
+**Qué se vuelve más fácil**
+- El perfil y la recomendación son reglas simples y deterministas: se prueban con pruebas unitarias, sin base de datos, y las mismas respuestas siempre dan el mismo resultado.
+- Las preguntas tienen identificadores estables, así que se puede mejorar su redacción sin romper el historial.
+
+**Qué se vuelve más difícil**
+- El resultado es una **orientación**, no un diagnóstico: la interfaz debe decirlo con claridad.
+- Si cambian las preguntas o la regla de puntaje, los intentos antiguos dejan de ser comparables con los nuevos. Por eso cada intento guarda sus puntajes por área, no solo el resultado final.
+- La calidad de las recomendaciones depende de que cada carrera tenga bien asignado su `riasecCodes`.
+- El desempate fijo (R, I, A, S, E, C) favorece levemente a las primeras letras, pero solo ocurre cuando hay empates exactos.
+
+**Qué hay que hacer ahora**
+- `nous-recommender` #5: tablas del esquema `recommender` y carga de las 36 preguntas.
+- `nous-recommender` #6: implementar puntaje, áreas principales y afinidad, con pruebas.
+- CS-2: `riasecCodes` por carrera (pares ordenados) y exponerlo en `GET /api/careers`.
+- ND-1: mostrar las preguntas intercaladas, con la escala de 1 a 5 y un aviso de que es una orientación.
