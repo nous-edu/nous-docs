@@ -37,6 +37,10 @@ Restricciones:
 2. **Suma ponderada** (preguntas con distinto peso) — podría afinar el resultado, pero sin datos que lo justifiquen añade complejidad sin beneficio claro.
 
 ## Decisión
+**Mapeo del perfil a carreras**
+1. **Coincidencia exacta del par** (el código de la carrera debe ser igual a las dos primeras áreas del estudiante) — muy fácil de explicar, pero deja muchos estudiantes sin ninguna recomendación.
+2. **Superposición de letras** (cuántas letras del código están entre las áreas principales) — sencilla, pero ignora el orden y produce muchos empates.
+3. **Afinidad ponderada con los puntajes reales** (la letra dominante pesa el doble) — usa todo el perfil, ordena los resultados y se prueba fácilmente; es algo más difícil de explicar que las anteriores.
 
 ### Formato
 - **36 preguntas, 6 por área RIASEC**, todas obligatorias y con una sola respuesta cada una.
@@ -116,7 +120,38 @@ notaría el patrón y tendería a contestar parecido en todo un bloque. El orden
 los estudiantes y se guarda en la columna de posición del banco de preguntas (HU #5).
 
 ### Mapeo a carreras
-*(pendiente de acordar con CS-2)*
+**Campo `CAREER.riasecCodes` (nous-api-core)**
+- Contiene **uno o más códigos de dos letras separados por coma**, por ejemplo `IC,IR`. Se leen sin distinguir
+  mayúsculas ni espacios.
+- Cada código es un **par ordenado**: la primera letra es el interés dominante y la segunda el secundario.
+  Las letras son de `R I A S E C` y distintas entre sí.
+- Una carrera sin `riasecCodes`, o con un código inválido, **no se recomienda** (el código inválido se ignora, no
+  hace fallar la petición).
+
+**Cálculo**
+1. **Afinidad de un código XY** = `2 × puntaje(X) + puntaje(Y)`. Va de 0 a 72.
+2. **Afinidad de la carrera** = la mayor entre todos sus códigos, convertida a porcentaje:
+   `round(afinidad × 100 / 72)`.
+3. **Candidatas**: solo carreras con **al menos un código cuya letra dominante esté en `topAreas`**.
+4. **Orden**: afinidad descendente; en empate, por nombre de la carrera en orden alfabético.
+5. Se devuelven como máximo **10 carreras**, cada una con su porcentaje de afinidad.
+6. Si `topAreas` está vacío, no se recomienda ninguna.
+
+**Ejemplo** — puntajes R=10, I=22, A=8, S=12, E=7, C=18, es decir `topAreas = I, C`
+(carreras y códigos de ejemplo, no son datos reales):
+
+| Carrera | `riasecCodes` | Cálculo | Afinidad | ¿Candidata? |
+|---------|---------------|---------|----------|-------------|
+| Ingeniería de Sistemas | `IC,IR` | IC: 2×22+18 = 62 · IR: 2×22+10 = 54 | **86 %** | Sí (I) |
+| Medicina | `IS` | 2×22+12 = 56 | **78 %** | Sí (I) |
+| Contaduría Pública | `CE` | 2×18+7 = 43 | **60 %** | Sí (C) |
+| Psicología | `SI,SA` | la dominante es S | — | No |
+
+**Cómo obtiene `nous-recommender` las carreras**
+- A través del puerto `CareerCatalogPort`, que llama a `GET /api/careers` de `nous-api-core`.
+- La respuesta debe incluir `riasecCodes` en cada carrera.
+- *Pendiente de acordar con CS-2:* un filtro `?riasec=` (o un tamaño de página mayor). Mientras no exista,
+  el adaptador pide las carreras paginadas y filtra en Java.
 
 ## Consecuencias
 *(se completa al final)*
