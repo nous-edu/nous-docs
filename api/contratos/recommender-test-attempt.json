@@ -4,10 +4,10 @@
   "response_201": {
     "id": "f0000000-0000-4000-8000-000000000700",
     "createdAt": "2026-12-14T16:00:00Z",
-    "scores": { "R": 12, "I": 18, "A": 6, "S": 9, "E": 7, "C": 10 },
+    "scores": { "R": 14, "I": 22, "A": 6, "S": 9, "E": 7, "C": 8 },
     "topAreas": ["I", "R"],
     "recommendedCareers": [
-      { "careerId": "a1b2c3d4-0000-4000-8000-000000000010", "name": "Ingeniería de Sistemas", "slug": "ingenieria-de-sistemas", "riasecCodes": "IR", "affinity": 0.92 }
+      { "careerId": "a1b2c3d4-0000-4000-8000-000000000010", "name": "Ingeniería de Sistemas", "slug": "ingenieria-de-sistemas", "riasecCodes": "IR", "affinity": 0.81 }
     ]
   }
 }

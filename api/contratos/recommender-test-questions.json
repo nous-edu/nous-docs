@@ -1,14 +1,17 @@
 {
   "_endpoint": "GET /api/test/questions (nous-recommender, público)",
+  "_nota": "36 preguntas (6 por área), siempre en el mismo orden intercalado: R1, I1, A1, S1, E1, C1, R2... Cada pregunta tiene 5 opciones con value de 0 a 4. La interfaz antepone '¿Qué tanto te gusta...?' a cada text. 'code' es el identificador estable (el id numérico es interno). Este ejemplo muestra una sola pregunta.",
   "response_200": [
     {
       "id": 1,
-      "text": "Me gusta armar o reparar aparatos.",
+      "code": "R1",
+      "text": "Armar o reparar objetos, aparatos o muebles con tus propias manos",
       "options": [
-        { "id": 11, "text": "Nada", "value": 0 },
-        { "id": 12, "text": "Un poco", "value": 1 },
-        { "id": 13, "text": "Bastante", "value": 2 },
-        { "id": 14, "text": "Mucho", "value": 3 }
+        { "id": 11, "text": "No me gusta nada", "value": 0 },
+        { "id": 12, "text": "Me gusta poco", "value": 1 },
+        { "id": 13, "text": "Me es indiferente", "value": 2 },
+        { "id": 14, "text": "Me gusta", "value": 3 },
+        { "id": 15, "text": "Me gusta mucho", "value": 4 }
       ]
     }
   ]
